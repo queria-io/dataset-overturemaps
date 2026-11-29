@@ -18,11 +18,15 @@ models:
   overturemaps:
     +database: overturemaps
     places:
-      # 行グループを 8,192 行にする。位置の順に並べても、既定の 12 万行ごとでは 1 つの行グループが
-      # 広い範囲にまたがり、地図の中心から 5km の検索でも 25 個中 7 個を読んでいた。商圏の分析
-      # (東京駅 1km) で 4,096・8,192・16,384 行を実測し、8,192 行が往復も読む量も少なかった (2026-10)。
+      # 行グループを 32,768 行にする。ブラウザの DuckDB は行グループごとの読み込みを 1 つずつ順に待つので、
+      # 往復の回数がそのまま時間になる。1 往復 150ms・5MB/s の配信で東京駅の周りの施設を数えて名称を読むと、
+      # 8,192 行では徒歩 10 分の範囲 4.6 秒・車 10 分の範囲 14 秒、32,768 行ではそれぞれ 4.1 秒・7 秒だった (2026-11)。
       # 設定はスキーマに付く (dbt は __dbt_tmp に書いてから改名するので、テーブルに付けても効かない)
-      +pre-hook: "CALL overturemaps.set_option('parquet_row_group_size', 8192, schema => 'places')"
+      # 圧縮は zstd、Parquet は version 2 (浮動小数は BYTE_STREAM_SPLIT、整数は DELTA_BINARY_PACKED) にし、読む量を減らす
+      +pre-hook:
+        - "CALL overturemaps.set_option('parquet_row_group_size', 32768, schema => 'places')"
+        - "CALL overturemaps.set_option('parquet_compression', 'zstd', schema => 'places')"
+        - "CALL overturemaps.set_option('parquet_version', '2', schema => 'places')"
       raw:
         +materialized: table
       # stg は raw の入れ子の列を平坦化するだけなので、実体化せずに mart から展開させる。
@@ -34,6 +38,12 @@ models:
       mart:
         +materialized: table
     transportation:
+      # 道と節点は zstd・Parquet version 2 で書く。節点の番号は 2 次メッシュ順に振り直した連番なので、
+      # DELTA_BINARY_PACKED でほぼ場所を取らない。1 往復 150ms・5MB/s の配信で東京駅から車 30 分の道路網を読むと、
+      # 列の並び替えと合わせて道は 24 秒から 12 秒、節点は 31 秒から 10 秒になった (2026-11)
+      +pre-hook:
+        - "CALL overturemaps.set_option('parquet_compression', 'zstd', schema => 'transportation')"
+        - "CALL overturemaps.set_option('parquet_version', '2', schema => 'transportation')"
       raw:
         +materialized: table
       stg:

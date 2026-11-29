@@ -141,18 +141,19 @@ located_building as (
 )
 
 select
-    -- 施設名の検索が読む列 (経緯度・名称・住所) を先頭に、続けて商圏の店舗が読む残りの列
-    -- (confidence・分類・日本語の名称・電話・Web・release、重なりを畳む順の id) を並べる。
-    -- ブラウザの DuckDB は飛んだ位置を読むたびに小さな読み込みからやり直すので、
-    -- どちらの読み出しでも読む列が行グループの中で続いていると往復が減る
+    -- 範囲で絞って数える読み出しが読む列 (経緯度・件数から除く理由・confidence・分類・日本語の名称) を先頭に、
+    -- 続けて名称・住所、商圏の店舗が読む残りの列 (電話・Web・release、重なりを畳む順の id) を並べる。
+    -- ブラウザの DuckDB は行グループごとに読む列の範囲を順に取りに行くので、読む列が行グループの中で
+    -- 続いていると往復が減る。名称と住所は大きいので、数えるだけの読み出しが飛び越さないよう後ろに置く
     place.longitude,
     place.latitude,
-    place.name,
-    place.address,
+    excluded.exclude_reason,
     place.confidence,
     place.basic_category,
     place.taxonomy_primary,
     place.name_ja,
+    place.name,
+    place.address,
     place.phones,
     place.websites,
     place.release,
@@ -168,7 +169,6 @@ select
     {{ jis_mesh2('place.longitude', 'place.latitude') }} as mesh2,
     {{ jis_mesh3('place.longitude', 'place.latitude') }} as mesh3,
     excluded.duplicate_of,
-    excluded.exclude_reason,
     place.geometry
 from place
 left join located_municipality using (id)

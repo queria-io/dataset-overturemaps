@@ -73,24 +73,26 @@ placed as (
 )
 
 select
-    row_number() over (order by {{ jis_mesh2('st_x(p.midpoint)', 'st_y(p.midpoint)') }}, p.id, p.from_at, p.from_gers) as edge_id,
+    -- 到達圏の計算が読む列 (2 次メッシュ・節点・長さ・種類・制限速度・通れる手段と向き) を先頭に続けて並べる。
+    -- ブラウザの DuckDB は行グループごとに読む列の範囲を順に取りに行くので、続いていると往復が減る
+    {{ jis_mesh2('st_x(p.midpoint)', 'st_y(p.midpoint)') }} as mesh2,
     f.node_id as from_node,
     t.node_id as to_node,
     round(st_length_spheroid(st_flipcoordinates(p.part_geometry)), 1) as length_m,
     p.class,
-    p.subclass,
+    (case p.max_speed.unit when 'mph' then round(p.max_speed.value * 1.609344) else p.max_speed.value end)::integer
+        as speed_limit_kmh,
     p.walk,
     p.bike,
     -- 向きを問わない規則とその向きの規則を合わせて、最後に当てはまるものが効く
     coalesce({{ access_rule('p.rules', car_modes, 'forward') }} <> 'denied', p.car_default) as car_forward,
     coalesce({{ access_rule('p.rules', car_modes, 'backward') }} <> 'denied', p.car_default) as car_backward,
-    (case p.max_speed.unit when 'mph' then round(p.max_speed.value * 1.609344) else p.max_speed.value end)::integer
-        as speed_limit_kmh,
+    row_number() over (order by {{ jis_mesh2('st_x(p.midpoint)', 'st_y(p.midpoint)') }}, p.id, p.from_at, p.from_gers) as edge_id,
+    p.subclass,
     list_contains(p.flags, 'is_bridge') as is_bridge,
     list_contains(p.flags, 'is_tunnel') as is_tunnel,
     list_contains(p.flags, 'is_link') as is_link,
     {{ jis_mesh1('st_x(p.midpoint)', 'st_y(p.midpoint)') }} as mesh1,
-    {{ jis_mesh2('st_x(p.midpoint)', 'st_y(p.midpoint)') }} as mesh2,
     p.id as gers_id,
     p.from_at,
     p.to_at,
