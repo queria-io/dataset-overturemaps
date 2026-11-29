@@ -6,12 +6,13 @@ with node as (
 )
 
 select
+    -- 到達圏の計算が読む列 (2 次メッシュ・節点・経緯度) を先頭に続けて並べ、往復を減らす
+    {{ jis_mesh2('longitude', 'latitude') }} as mesh2,
     row_number() over (order by {{ jis_mesh2('longitude', 'latitude') }}, gers_id) as node_id,
-    gers_id,
     longitude,
     latitude,
+    gers_id,
     {{ jis_mesh1('longitude', 'latitude') }} as mesh1,
-    {{ jis_mesh2('longitude', 'latitude') }} as mesh2,
     geometry
 from node
 order by node_id
