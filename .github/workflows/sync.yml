@@ -7,6 +7,12 @@ on:
     # 毎月 2 日 05:00 JST。Overture のリリースは月 1 回ほど
     - cron: "0 20 1 * *"
   workflow_dispatch:
+    inputs:
+      allow_empty:
+        description: テーブルの行が前のバージョンと同じでもバージョンを作る (行グループや圧縮だけを変えたとき)
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: sync
@@ -27,5 +33,6 @@ jobs:
       # fdl は上げる前に新しいデータファイル (約 25GB) を手元に書く。取り出した
       # data/ (約 12GB) と合わせるとランナーの空きを超えるので、先に空ける
       free_disk: true
+      allow_empty: ${{ inputs.allow_empty == true }}
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
