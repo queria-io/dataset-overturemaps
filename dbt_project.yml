@@ -40,8 +40,11 @@ models:
     transportation:
       # 道と節点は zstd・Parquet version 2 で書く。節点の番号は 2 次メッシュ順に振り直した連番なので、
       # DELTA_BINARY_PACKED でほぼ場所を取らない。1 往復 150ms・5MB/s の配信で東京駅から車 30 分の道路網を読むと、
-      # 列の並び替えと合わせて道は 24 秒から 12 秒、節点は 31 秒から 10 秒になった (2026-11)
+      # 列の並び替えと合わせて道は 24 秒から 12 秒、節点は 31 秒から 10 秒になった (2026-11)。
+      # 道は行グループごとに mesh2 の列を先に読み、残りの列を別に読むので、往復の回数は行グループの数で決まる。
+      # 行グループを 524,288 行にすると、同じ配信で車 30 分の道は 11.6 秒から 8.3 秒、節点は 9.6 秒から 8.0 秒になった
       +pre-hook:
+        - "CALL overturemaps.set_option('parquet_row_group_size', 524288, schema => 'transportation')"
         - "CALL overturemaps.set_option('parquet_compression', 'zstd', schema => 'transportation')"
         - "CALL overturemaps.set_option('parquet_version', '2', schema => 'transportation')"
       raw:
