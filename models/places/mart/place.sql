@@ -160,8 +160,9 @@ select
     place.id,
     place.* exclude (
         longitude, latitude, name, address, confidence, basic_category, taxonomy_primary,
-        name_ja, phones, websites, release, id, first_phone, geometry
+        name_ja, phones, websites, release, id, first_phone, geometry, source_url
     ),
+    place.source_url,
     left(located_municipality.lg_code, 2) as prefecture_code,
     located_municipality.lg_code as local_government_code,
     located_building.building_id,

@@ -35,5 +35,6 @@ select
     st_y(geometry) as latitude,
     st_x(geometry) as longitude,
     geometry,
-    release
+    release,
+    source_url
 from {{ ref('raw_place') }}

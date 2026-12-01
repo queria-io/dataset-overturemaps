@@ -8,15 +8,21 @@ DuckDB が行グループの統計で読み飛ばすので、全世界のファ�
 bbox には韓国・ロシア極東・中国の一部が入るので、住所の国コードで日本に絞る。
 列は Overture のスキーマのまま全部残し、平坦化は dbt のマートで行う。
 
-出力: data/places/place.parquet（1行 = 1 POI）
+出力:
+- data/places/place.parquet（1行 = 1 POI）。各行は読んだファイルの URL を source_url に持つ
+- data/places/source_file.parquet（1行 = 読んだリリースの 1 ファイル）。S3 の一覧の URL・サイズ・ETag・
+  更新日時を書く。範囲読み出しでファイル全体を取らないので sha256 は持たない
 
 データソース: Overture Maps Foundation
 https://docs.overturemaps.org/guides/places/
 """
 
+import json
 import logging
 import re
+from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
@@ -28,7 +34,9 @@ USER_AGENT = "dataset-overturemaps (+https://github.com/queria-io/dataset-overtu
 
 BUCKET = "overturemaps-us-west-2"
 REGION = "us-west-2"
-LIST_URL = f"https://{BUCKET}.s3.{REGION}.amazonaws.com/?list-type=2&prefix=release/&delimiter=/"
+BUCKET_URL = f"https://{BUCKET}.s3.{REGION}.amazonaws.com"
+LIST_URL = f"{BUCKET_URL}/?list-type=2&prefix=release/&delimiter=/"
+PAGE_URL = "https://docs.overturemaps.org/guides/places/"
 
 # リリース名は YYYY-MM-DD.N。.N は同じ日の再リリース
 RELEASE_PATTERN = re.compile(r"^release/(\d{4}-\d{2}-\d{2}\.\d+)/$")
@@ -67,15 +75,59 @@ def connect_overture() -> duckdb.DuckDBPyConnection:
     return con
 
 
+def list_files(prefix: str) -> list[dict]:
+    """S3 の prefix の下のファイルを、source_file の行（url・bytes・etag・last_modified）にして返す。"""
+    rows, token = [], None
+    while True:
+        url = f"{BUCKET_URL}/?list-type=2&prefix={quote(prefix)}"
+        if token:
+            url += f"&continuation-token={quote(token)}"
+        with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=60) as response:
+            root = ElementTree.fromstring(response.read())
+        ns = {"s3": root.tag.split("}")[0].strip("{")}
+        retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        for item in root.iterfind("s3:Contents", ns):
+            key = item.findtext("s3:Key", namespaces=ns)
+            if not key.endswith(".parquet"):
+                continue
+            rows.append(
+                {
+                    "url": f"{BUCKET_URL}/{key}",
+                    "page_url": PAGE_URL,
+                    "bytes": int(item.findtext("s3:Size", namespaces=ns)),
+                    "retrieved_at": retrieved_at,
+                    "etag": item.findtext("s3:ETag", namespaces=ns),
+                    "last_modified": item.findtext("s3:LastModified", namespaces=ns),
+                }
+            )
+        token = root.findtext("s3:NextContinuationToken", namespaces=ns)
+        if not token:
+            return rows
+
+
+def write_source_files(rows: list[dict], output: Path) -> None:
+    lines = output.with_suffix(".jsonl")
+    lines.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    columns = {"url": "VARCHAR", "page_url": "VARCHAR", "bytes": "BIGINT", "retrieved_at": "VARCHAR", "etag": "VARCHAR", "last_modified": "VARCHAR"}
+    with duckdb.connect() as con:
+        con.execute(
+            f"COPY (SELECT * FROM read_json('{lines}', format = 'newline_delimited', columns = {columns}) ORDER BY url) "
+            f"TO '{output}'"
+        )
+    lines.unlink()
+
+
 def extract_places(release: str, output: Path) -> int:
     source = f"s3://{BUCKET}/release/{release}/theme=places/type=place/*.parquet"
     con = connect_overture()
 
+    # filename は s3://<bucket>/<key>。source_file の url と同じ https の URL にする
     con.execute(
         f"""
         COPY (
-            SELECT *, '{release}' AS release
-            FROM read_parquet('{source}', hive_partitioning = false)
+            SELECT * EXCLUDE (filename), '{release}' AS release,
+                '{BUCKET_URL}/' || filename[len('s3://{BUCKET}/') + 1:] AS source_url
+            FROM read_parquet('{source}', hive_partitioning = false, filename = true)
             WHERE bbox.xmin BETWEEN {JAPAN_BBOX['xmin']} AND {JAPAN_BBOX['xmax']}
               AND bbox.ymin BETWEEN {JAPAN_BBOX['ymin']} AND {JAPAN_BBOX['ymax']}
               AND addresses[1].country = 'JP'
@@ -87,6 +139,7 @@ def extract_places(release: str, output: Path) -> int:
 
 def download_places(release: str) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    write_source_files(list_files(f"release/{release}/theme=places/type=place/"), OUTPUT_DIR / "source_file.parquet")
     rows = extract_places(release, OUTPUT_DIR / "place.parquet")
     logger.info("places: %d rows", rows)
     if rows == 0:
