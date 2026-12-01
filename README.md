@@ -44,6 +44,7 @@ Queria による変更の通知: Overture Maps Foundation が Overture のスキ
 | --- | --- | ---: |
 | `places.place` | 日本の POI。1行が1施設。主な列を平坦化してある | 2,914,402 |
 | `places.raw_place` | 同じ行を Overture のスキーマのまま全列で持つ | 2,914,402 |
+| `places.source_file` | `place` を作るときに読んだリリースの配布ファイル。1行が1ファイル | 16 |
 | `transportation.road_edge` | 道路網の辺。道路を交差点ごとに区切った1本が1行 | 18,610,451 |
 | `transportation.road_node` | 道路網の節点（交差点と道の端） | 13,333,294 |
 | `transportation.raw_segment` | 道路区間を Overture のスキーマのまま全列で持つ | 13,067,844 |
@@ -68,6 +69,8 @@ places の行数はリリース 2026-09-23.1、transportation と divisions の�
 places テーマのうち、住所の国コードが JP のレコードだけを取り出します。外接矩形だけで絞ると韓国・ロシア極東・中国の一部が混ざるためです。`place` は主な列を平坦化したもので、`raw_place` は Overture のスキーマのまま全列を持ちます。
 
 `place` には位置から、施設が入る市区町村の地方公共団体コード（`local_government_code`、政令市は区）、都道府県コード、メッシュコード（`mesh1` / `mesh2` / `mesh3`）、施設が入る建物の `building_id` を付けています。住所の `address_region` は多くの行で空なので、地域で絞るときはこちらを使ってください。東京周辺で試したところ、施設の約 7 割が建物の中に入りました。建物の外にある施設（駐車場・公園・ATM など）や、外形のない建物の中の施設は `building_id` が NULL です。外形が重なる建物では小さい方の建物を付けます。
+
+各行の `source_url` は、その行を読んだ Overture の配布ファイルの URL です。`places.source_file` の `url` と結合すると、ファイルのサイズ・ETag・更新日時を確認できます。配布ファイルは世界全体のもので、日本の範囲だけを範囲読み出しで読むため、ファイルの sha256 は持っていません。
 
 ### 重複と閉店
 

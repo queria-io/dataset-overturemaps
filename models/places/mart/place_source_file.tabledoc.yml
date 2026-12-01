@@ -1,0 +1,31 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 読んだファイル
+description: |-
+  places.place を作るときに読んだ Overture のリリースの配布ファイル（GeoParquet）の一覧です。1 行が 1 つのファイルです。
+
+  - place の source_url が、この表の url に当たります
+  - 配布ファイルは世界全体のもので、日本の範囲だけを範囲読み出しで読みます。ファイル全体を取得しないので sha256 は持たず、S3 の一覧のサイズ・ETag・更新日時を持ちます
+  - ファイル本体は保存していません。古いリリースは数か月で配布元から消えます
+topics:
+  - POI
+  - 取得ファイル
+sources: [places]
+primary_key: [url]
+columns:
+  - name: url
+    title: URL
+    description: 配布ファイルの URL
+  - name: page_url
+    title: 掲載ページの URL
+    description: Overture Maps の places の説明ページ
+  - name: bytes
+    title: バイト数
+  - name: retrieved_at
+    title: 取得日時
+    description: S3 の一覧を取得した日時（UTC）
+  - name: etag
+    title: ETag
+    description: S3 の一覧にある ETag
+  - name: last_modified
+    title: 更新日時
+    description: S3 の一覧にある最終更新日時（UTC）
