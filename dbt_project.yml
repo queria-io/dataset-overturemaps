@@ -51,8 +51,13 @@ models:
         +materialized: table
       stg:
         +materialized: view
+      # 道と節点は 1 スレッドで書く。複数のスレッドで書くと、ORDER BY の結果を 122,880 行ずつ交互に
+      # 行グループへ詰めるので、行グループに 2 次メッシュの離れた行が混ざり、1 つのメッシュが 4〜5 個の
+      # 行グループに散る。到達圏はメッシュで絞って読むので、混ざると読む量が行グループの数だけ増える
       mart:
         +materialized: table
+        +pre-hook: "SET threads = 1"
+        +post-hook: "RESET threads"
     divisions:
       raw:
         +materialized: table
