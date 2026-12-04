@@ -1,10 +1,10 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 読んだファイル
 description: |-
-  places.place を作るときに読んだ Overture のリリースの配布ファイル（GeoParquet）の一覧です。1 行が 1 つのファイルです。
+  places.place と places.place_world を作るときに読んだ Overture のリリースの配布ファイル（GeoParquet）の一覧です。1 行が 1 つのファイルです。
 
-  - place の source_url が、この表の url に当たります
-  - 配布ファイルは世界全体のもので、日本の範囲だけを範囲読み出しで読みます。ファイル全体を取得しないので sha256 は持たず、S3 の一覧のサイズ・ETag・更新日時を持ちます
+  - place と place_world の source_url が、この表の url に当たります
+  - ファイルのサイズ・ETag・更新日時は S3 の一覧から取得します
   - ファイル本体は保存していません。古いリリースは数か月で配布元から消えます
 topics:
   - POI

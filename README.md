@@ -1,8 +1,8 @@
 # Overture Maps
 
-[Overture Maps Foundation](https://overturemaps.org/) が公開するオープンな地図データのうち、日本の POI（places テーマ）、道路網（transportation テーマ）、行政区画（divisions テーマ）、建物（buildings テーマ）、設備と土地利用（base テーマの infrastructure・land_use）を、SQL で集計・地図表示できるテーブルにしたデータセットです。毎月、Overture の最新リリースから取得し直します。
+[Overture Maps Foundation](https://overturemaps.org/) が公開する世界の POI と、日本の POI、道路網、行政区画、建物、設備と土地利用を、SQL で集計・地図表示できるデータセットです。毎月、Overture の最新リリースから取得し直します。
 
-位置から市区町村の地方公共団体コードとメッシュコードを付けているため、市区町村コードやメッシュを持つ他のデータセットと結合できます。
+日本向けのテーブルには位置から市区町村の地方公共団体コードとメッシュコードを付けています。同じコードを持つ他のデータセットと結合できます。
 
 ## 出典と利用条件
 
@@ -15,13 +15,13 @@ Overture は月 1 回ほどリリースを出し、古いリリースは数か�
 | テーマ・提供元 | ライセンス |
 | --- | --- |
 | places の Meta・Microsoft・PinMeTo・DAC など（全件、Overture 自身の分を含む） | CDLA-Permissive-2.0 |
-| places の AllThePlaces（約 37 万件） | CC0-1.0 |
-| places の Foursquare（約 33 万件） | Apache-2.0 |
+| places の AllThePlaces | CC0-1.0 |
+| places の Foursquare | Apache-2.0 |
 | transportation・base（OpenStreetMap 由来） | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)（© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)） |
 | divisions（OpenStreetMap 由来。一部は [geoBoundaries](https://www.geoboundaries.org/) と Esri Community Maps contributors の CC BY 4.0） | ODbL 1.0 |
 | buildings（OpenStreetMap、Microsoft の Global ML Building Footprints、Shi らの推定 doi:10.5281/zenodo.8174931 の CC BY 4.0） | ODbL 1.0 |
 
-- places の各レコードの `source_licenses` 列が、そのレコードに適用されるライセンスを示します
+- 日本の `places.place` では `source_licenses`、世界の `places.place_world` では `sources` でライセンスを確認できます。`sources` にライセンスの記載がない場合は、[Overture の提供元別の帰属表示](https://docs.overturemaps.org/attribution/)を参照してください
 - ODbL のもとで、このデータセットの `transportation`・`divisions`・`buildings`・`base` スキーマも同じ ODbL で提供します
 - divisions の地方公共団体コードは、総務省「全国地方公共団体コード」（Queria の lg_code データセット経由、政府標準利用規約 第2.0版）と照合して付けています
 
@@ -36,13 +36,14 @@ As set forth more fully in the License, if you use, modify, or distribute the Da
 You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 ```
 
-Queria による変更の通知: Overture Maps Foundation が Overture のスキーマへ変換した Foursquare 由来データについて、Queria は日本のレコードの抽出と、`places.place` での列の選択と平坦化を行いました。
+Queria による変更の通知: Overture Maps Foundation が Overture のスキーマへ変換した Foursquare 由来データについて、Queria は `places.place` で日本のレコードを抽出し、`places.place` と `places.place_world` で列の選択と平坦化を行いました。
 
 ## テーブル
 
 | テーブル | 内容 | 行数 |
 | --- | --- | ---: |
 | `places.place` | 日本の POI。1行が1施設。主な列を平坦化してある | 2,914,402 |
+| `places.place_world` | 世界の POI。位置、名称、分類、住所、連絡先、提供元 | リリースによる |
 | `places.raw_place` | 同じ行を Overture のスキーマのまま全列で持つ | 2,914,402 |
 | `places.source_file` | `place` を作るときに読んだリリースの配布ファイル。1行が1ファイル | 16 |
 | `transportation.road_edge` | 道路網の辺。道路を交差点ごとに区切った1本が1行 | 18,610,451 |
@@ -66,11 +67,13 @@ places の行数はリリース 2026-09-23.1、transportation と divisions の�
 
 ## POI（places）
 
-places テーマのうち、住所の国コードが JP のレコードだけを取り出します。外接矩形だけで絞ると韓国・ロシア極東・中国の一部が混ざるためです。`place` は主な列を平坦化したもので、`raw_place` は Overture のスキーマのまま全列を持ちます。
+`places.place_world` は places テーマの全地域を収録します。`country` は先頭の住所にある国コードです。住所や国コードが無いレコードも収録し、その場合は `country` が NULL です。`sources` には提供元ごとの元レコード ID などが入ります。重複や閉店を除く Queria の判定は日本向けの `places.place` に適用しています。
+
+`places.place` と `places.raw_place` は日本の外接矩形の内側にあって、先頭の住所の国コードが JP のレコードを収録します。`place` は主な列を平坦化したもので、`raw_place` は Overture のスキーマのまま全列を持ちます。
 
 `place` には位置から、施設が入る市区町村の地方公共団体コード（`local_government_code`、政令市は区）、都道府県コード、メッシュコード（`mesh1` / `mesh2` / `mesh3`）、施設が入る建物の `building_id` を付けています。住所の `address_region` は多くの行で空なので、地域で絞るときはこちらを使ってください。東京周辺で試したところ、施設の約 7 割が建物の中に入りました。建物の外にある施設（駐車場・公園・ATM など）や、外形のない建物の中の施設は `building_id` が NULL です。外形が重なる建物では小さい方の建物を付けます。
 
-各行の `source_url` は、その行を読んだ Overture の配布ファイルの URL です。`places.source_file` の `url` と結合すると、ファイルのサイズ・ETag・更新日時を確認できます。配布ファイルは世界全体のもので、日本の範囲だけを範囲読み出しで読むため、ファイルの sha256 は持っていません。
+各行の `source_url` は、その行を読んだ Overture の配布ファイルの URL です。`places.source_file` の `url` と結合すると、S3 に掲載されたファイルのサイズ・ETag・更新日時を確認できます。世界表を作るときは、配布ファイルを一時ディレクトリに取得します。日本向けの取り込みでは、日本の範囲を DuckDB の範囲読み出しで取得します。
 
 ### 重複と閉店
 
