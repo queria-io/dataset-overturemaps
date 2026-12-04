@@ -1,4 +1,4 @@
-"""Overture Maps の places テーマから日本の POI を取り出す。
+"""Overture Maps の places テーマから日本と世界の POI を取り出す。
 
 Overture は月1回ほどリリースを出し、古いリリースは数か月で配布元から消える。
 版を固定すると取れなくなるので、毎回バケットを一覧して最新のリリースを使う。
@@ -10,6 +10,7 @@ bbox には韓国・ロシア極東・中国の一部が入るので、住所の
 
 出力:
 - data/places/place.parquet（1行 = 1 POI）。各行は読んだファイルの URL を source_url に持つ
+- data/places/place_world.parquet（配布範囲全体）。地図と検索に使う列、提供元、リリースを持つ
 - data/places/source_file.parquet（1行 = 読んだリリースの 1 ファイル）。S3 の一覧の URL・サイズ・ETag・
   更新日時を書く。範囲読み出しでファイル全体を取らないので sha256 は持たない
 
@@ -137,11 +138,58 @@ def extract_places(release: str, output: Path) -> int:
     return con.execute(f"SELECT count(*) FROM '{output}'").fetchone()[0]
 
 
+def extract_world_places(
+    con: duckdb.DuckDBPyConnection, release: str, urls: list[str], output: Path
+) -> int:
+    if not urls:
+        raise RuntimeError(f"release {release} has no place files")
+
+    # 配布ファイルに対する列の絞り込みで、保存に使わない列を読み飛ばす。
+    # 国コードが無い行も残す。座標は住所ではなく Overture の点から取る。
+    return con.execute(
+        """
+        COPY (
+            SELECT
+                id,
+                addresses[1].country AS country,
+                st_x(geometry) AS longitude,
+                st_y(geometry) AS latitude,
+                names.primary AS name,
+                basic_category,
+                taxonomy.primary AS taxonomy_primary,
+                confidence,
+                operating_status,
+                brand.names.primary AS brand_name,
+                addresses[1].freeform AS address,
+                addresses[1].locality AS address_locality,
+                addresses[1].region AS address_region,
+                addresses[1].postcode AS postal_code,
+                websites,
+                phones,
+                sources,
+                $release AS release,
+                filename AS source_url
+            FROM read_parquet($urls, hive_partitioning = false, filename = true)
+        ) TO $output (FORMAT parquet, COMPRESSION zstd)
+        """,
+        {"release": release, "urls": urls, "output": str(output)},
+    ).fetchone()[0]
+
+
 def download_places(release: str) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    write_source_files(list_files(f"release/{release}/theme=places/type=place/"), OUTPUT_DIR / "source_file.parquet")
+    files = list_files(f"release/{release}/theme=places/type=place/")
+    write_source_files(files, OUTPUT_DIR / "source_file.parquet")
     rows = extract_places(release, OUTPUT_DIR / "place.parquet")
     logger.info("places: %d rows", rows)
     if rows == 0:
         raise RuntimeError(f"release {release} has no place in Japan")
+
+    with connect_overture() as con:
+        world_rows = extract_world_places(
+            con, release, [file["url"] for file in files], OUTPUT_DIR / "place_world.parquet"
+        )
+    logger.info("places world: %d rows", world_rows)
+    if world_rows <= rows:
+        raise RuntimeError(f"release {release} has no additional places outside the Japan extract")
 

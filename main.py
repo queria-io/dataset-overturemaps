@@ -2,7 +2,7 @@
 
 最新リリースを 1 度だけ決め、すべてのテーマを同じリリースから取る。
 
-1. places: 日本の POI を取り出す
+1. places: 日本と世界の POI を取り出す
 2. transportation: 日本の道路網を取り出す
 3. divisions: 日本の行政区画と、照合に使う地方公共団体コードを取り出す
 4. buildings: 日本の建物を取り出す
@@ -38,7 +38,7 @@ def main():
     release = latest_release()
     logger.info("Overture release %s", release)
 
-    logger.info("1/6: places (Overture Maps 日本の POI)")
+    logger.info("1/6: places (Overture Maps 日本と世界の POI)")
     download_places(release)
 
     logger.info("2/6: transportation (Overture Maps 日本の道路網)")

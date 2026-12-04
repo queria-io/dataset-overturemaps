@@ -9,6 +9,7 @@ topics:
   - 高さ
   - GIS
 sources: [buildings]
+spatial_coverage: [JP]
 primary_key: [part_id]
 columns:
   - name: part_id

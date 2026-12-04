@@ -15,6 +15,7 @@ topics:
   - GERS
   - GIS
 sources: [buildings]
+spatial_coverage: [JP]
 primary_key: [building_id]
 columns:
   - name: building_id
