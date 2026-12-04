@@ -4,7 +4,7 @@ description: |-
   places.place と places.place_world を作るときに読んだ Overture のリリースの配布ファイル（GeoParquet）の一覧です。1 行が 1 つのファイルです。
 
   - place と place_world の source_url が、この表の url に当たります
-  - 必要な列や行グループを範囲読み出しで取得するため、ファイルの sha256 は持たず、S3 の一覧のサイズ・ETag・更新日時を持ちます
+  - ファイルのサイズ・ETag・更新日時は S3 の一覧から取得します
   - ファイル本体は保存していません。古いリリースは数か月で配布元から消えます
 topics:
   - POI

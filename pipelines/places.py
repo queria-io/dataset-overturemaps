@@ -12,7 +12,7 @@ bbox には韓国・ロシア極東・中国の一部が入るので、住所の
 - data/places/place.parquet（1行 = 1 POI）。各行は読んだファイルの URL を source_url に持つ
 - data/places/place_world.parquet（配布範囲全体）。地図と検索に使う列、提供元、リリースを持つ
 - data/places/source_file.parquet（1行 = 読んだリリースの 1 ファイル）。S3 の一覧の URL・サイズ・ETag・
-  更新日時を書く。範囲読み出しでファイル全体を取らないので sha256 は持たない
+  更新日時を書く。sha256 は保存しない
 
 データソース: Overture Maps Foundation
 https://docs.overturemaps.org/guides/places/
@@ -21,13 +21,17 @@ https://docs.overturemaps.org/guides/places/
 import json
 import logging
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
 import duckdb
+
+from shared.fetch import download, replacing
 
 logger = logging.getLogger("pipelines")
 
@@ -139,12 +143,11 @@ def extract_places(release: str, output: Path) -> int:
 
 
 def extract_world_places(
-    con: duckdb.DuckDBPyConnection, release: str, urls: list[str], output: Path
+    con: duckdb.DuckDBPyConnection, release: str, sources: dict[str, str], output: Path
 ) -> int:
-    if not urls:
+    if not sources:
         raise RuntimeError(f"release {release} has no place files")
 
-    # 配布ファイルに対する列の絞り込みで、保存に使わない列を読み飛ばす。
     # 国コードが無い行も残す。座標は住所ではなく Overture の点から取る。
     return con.execute(
         """
@@ -168,12 +171,32 @@ def extract_world_places(
                 phones,
                 sources,
                 $release AS release,
-                filename AS source_url
-            FROM read_parquet($urls, hive_partitioning = false, filename = true)
+                map_extract_value(map($inputs, $urls), filename) AS source_url
+            FROM read_parquet($inputs, hive_partitioning = false, filename = true)
         ) TO $output (FORMAT parquet, COMPRESSION zstd)
         """,
-        {"release": release, "urls": urls, "output": str(output)},
+        {"release": release, "inputs": list(sources), "urls": list(sources.values()), "output": str(output)},
     ).fetchone()[0]
+
+
+def download_world_places(release: str, files: list[dict], output: Path) -> int:
+    # 世界表は全行を読む。リモート Parquet への細かい範囲要求を避けるため、
+    # 配布ファイルを一時ディレクトリに取得してから必要な列を取り出す。
+    with TemporaryDirectory(prefix="overture-world-", dir=output.parent) as directory:
+        inputs = {str(Path(directory).resolve() / f"{i}.parquet"): file for i, file in enumerate(files)}
+
+        def fetch_file(item: tuple[str, dict]) -> None:
+            path, file = item
+            size = download(file["url"], Path(path), user_agent=USER_AGENT, timeout=120)
+            if size != file["bytes"]:
+                raise RuntimeError(f"expected {file['bytes']} bytes, got {size} from {file['url']}")
+
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            list(executor.map(fetch_file, inputs.items()))
+
+        urls = {path: file["url"] for path, file in inputs.items()}
+        with connect_overture() as con, replacing(output) as partial:
+            return extract_world_places(con, release, urls, partial)
 
 
 def download_places(release: str) -> None:
@@ -185,10 +208,7 @@ def download_places(release: str) -> None:
     if rows == 0:
         raise RuntimeError(f"release {release} has no place in Japan")
 
-    with connect_overture() as con:
-        world_rows = extract_world_places(
-            con, release, [file["url"] for file in files], OUTPUT_DIR / "place_world.parquet"
-        )
+    world_rows = download_world_places(release, files, OUTPUT_DIR / "place_world.parquet")
     logger.info("places world: %d rows", world_rows)
     if world_rows <= rows:
         raise RuntimeError(f"release {release} has no additional places outside the Japan extract")
