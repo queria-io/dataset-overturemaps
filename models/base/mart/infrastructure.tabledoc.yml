@@ -17,6 +17,7 @@ topics:
   - メッシュ
   - GIS
 sources: [base]
+spatial_coverage: [JP]
 primary_key: [infrastructure_id]
 columns:
   - name: infrastructure_id

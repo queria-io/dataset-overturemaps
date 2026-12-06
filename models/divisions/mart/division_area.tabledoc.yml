@@ -12,6 +12,7 @@ topics:
   - 地方公共団体コード
   - GIS
 sources: [divisions]
+spatial_coverage: [JP]
 primary_key: [area_id]
 columns:
   - name: area_id

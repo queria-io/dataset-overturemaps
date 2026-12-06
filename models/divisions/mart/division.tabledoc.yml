@@ -15,6 +15,7 @@ topics:
   - GERS
   - GIS
 sources: [divisions]
+spatial_coverage: [JP]
 primary_key: [division_id]
 columns:
   - name: division_id

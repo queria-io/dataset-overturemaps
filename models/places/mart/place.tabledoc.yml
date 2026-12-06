@@ -13,6 +13,7 @@ topics:
   - 飲食店
   - GIS
 sources: [places]
+spatial_coverage: [JP]
 primary_key: [id]
 columns:
   - name: longitude
