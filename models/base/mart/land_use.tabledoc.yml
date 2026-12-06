@@ -15,6 +15,7 @@ topics:
   - メッシュ
   - GIS
 sources: [base]
+spatial_coverage: [JP]
 primary_key: [land_use_id]
 columns:
   - name: land_use_id

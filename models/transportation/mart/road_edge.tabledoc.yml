@@ -15,6 +15,7 @@ topics:
   - 一方通行
   - GIS
 sources: [transportation]
+spatial_coverage: [JP]
 primary_key: [edge_id]
 columns:
   - name: edge_id

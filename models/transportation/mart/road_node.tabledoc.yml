@@ -12,6 +12,7 @@ topics:
   - 到達圏
   - GIS
 sources: [transportation]
+spatial_coverage: [JP]
 primary_key: [node_id]
 columns:
   - name: node_id
