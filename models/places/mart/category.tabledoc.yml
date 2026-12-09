@@ -17,6 +17,8 @@ sources:
   - places
   - id: r05index
     url: https://www.soumu.go.jp/toukei_toukatsu/index/seido/sangyo/R05index.htm
+  - id: h25index
+    url: https://www.soumu.go.jp/toukei_toukatsu/index/seido/sangyo/H25index.htm
 columns:
   - name: basic_category
     title: Overture の基本分類
@@ -37,3 +39,7 @@ columns:
   - name: is_unattended
     title: 無人の設備か
     description: ATM・自動販売機・駐車場など、人のいない設備なら true
+  - name: industry_detail_code
+    title: 産業細分類コード
+    description: 日本標準産業分類（第13回改定、平成 25 年）の細分類（4 桁）。令和 3 年経済センサス‐活動調査と同じ改定。分類の名前と中身から 1 つに決まるものだけに当て、決まらなければ NULL。名前は e_stat の code.industry（revision が 2013、level が detail の行）にある。改定が違うので、頭 2 桁が industry_code と一致しない行がある
+    dimension: categorical
