@@ -10,7 +10,6 @@ select
     industry_code,
     osm_tag,
     cast(is_unattended as boolean) as is_unattended,
-    industry_detail_code,
-    industry_detail_name
+    industry_detail_code
 from read_csv('reference/places/category.csv', header = true, all_varchar = true)
 order by basic_category, taxonomy_primary nulls first
