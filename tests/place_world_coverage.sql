@@ -5,7 +5,7 @@ with coverage as (
         count(*) filter (where country <> 'JP') as outside_japan,
         count(distinct release) as releases,
         count(*) filter (where release is null or source_url is null) as missing_provenance
-    from {{ ref('place_world') }}
+    from {{ ref('world_places') }}
 )
 select * from coverage
 where japan = 0 or outside_japan = 0 or releases <> 1 or missing_provenance > 0

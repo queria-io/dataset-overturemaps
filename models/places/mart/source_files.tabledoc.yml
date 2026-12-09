@@ -1,19 +1,19 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 読んだファイル
 description: |-
-  places.place と places.place_world を作るときに読んだ Overture のリリースの配布ファイル（GeoParquet）の一覧です。1 行が 1 つのファイルです。
+  places.place と places.world_places を作るときに読んだ Overture のリリースの配布ファイル（GeoParquet）の一覧です。1 行が 1 つのファイルです。
 
-  - place と place_world の source_url が、この表の url に当たります
+  - place と world_places の source_url が、この表の source_url に当たります
   - ファイルのサイズ・ETag・更新日時は S3 の一覧から取得します
   - ファイル本体は保存していません。古いリリースは数か月で配布元から消えます
 topics:
   - POI
   - 取得ファイル
 sources: [places]
-primary_key: [url]
+primary_key: [source_url]
 columns:
-  - name: url
-    title: URL
+  - name: source_url
+    title: 元のファイルの URL
     description: 配布ファイルの URL
   - name: page_url
     title: 掲載ページの URL

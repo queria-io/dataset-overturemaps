@@ -75,7 +75,7 @@ placed as (
 select
     -- 到達圏の計算が読む列 (2 次メッシュ・節点・長さ・種類・制限速度・通れる手段と向き) を先頭に続けて並べる。
     -- ブラウザの DuckDB は行グループごとに読む列の範囲を順に取りに行くので、続いていると往復が減る
-    {{ jis_mesh2('st_x(p.midpoint)', 'st_y(p.midpoint)') }} as mesh2,
+    {{ jis_mesh2('st_x(p.midpoint)', 'st_y(p.midpoint)') }} as mesh_10km_code,
     f.node_id as from_node,
     t.node_id as to_node,
     round(st_length_spheroid(st_flipcoordinates(p.part_geometry)), 1) as length_m,
@@ -92,13 +92,13 @@ select
     list_contains(p.flags, 'is_bridge') as is_bridge,
     list_contains(p.flags, 'is_tunnel') as is_tunnel,
     list_contains(p.flags, 'is_link') as is_link,
-    {{ jis_mesh1('st_x(p.midpoint)', 'st_y(p.midpoint)') }} as mesh1,
+    {{ jis_mesh1('st_x(p.midpoint)', 'st_y(p.midpoint)') }} as mesh_80km_code,
     p.id as gers_id,
     p.from_at,
     p.to_at,
     p.part_geometry as geometry,
     p.release
 from placed as p
-join {{ ref('road_node') }} as f on f.gers_id = p.from_gers
-join {{ ref('road_node') }} as t on t.gers_id = p.to_gers
+join {{ ref('road_nodes') }} as f on f.gers_id = p.from_gers
+join {{ ref('road_nodes') }} as t on t.gers_id = p.to_gers
 order by edge_id

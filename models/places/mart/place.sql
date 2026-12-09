@@ -120,13 +120,13 @@ excluded as (
 ),
 
 municipality as (
-    select local_government_code as lg_code, subtype = 'macrohood' as is_ward, geometry
+    select local_government_code, subtype = 'macrohood' as is_ward, geometry
     from {{ ref('division_area') }}
     where is_municipality and is_land
 ),
 
 located_municipality as (
-    select place.id, arg_max(municipality.lg_code, municipality.is_ward) as lg_code
+    select place.id, arg_max(municipality.local_government_code, municipality.is_ward) as local_government_code
     from place
     join municipality on st_contains(municipality.geometry, place.geometry)
     group by place.id
@@ -153,22 +153,22 @@ select
     place.taxonomy_primary,
     place.name_ja,
     place.name,
-    place.address,
+    place.full_address,
     place.phones,
     place.websites,
     place.release,
     place.id,
     place.* exclude (
-        longitude, latitude, name, address, confidence, basic_category, taxonomy_primary,
+        longitude, latitude, name, full_address, confidence, basic_category, taxonomy_primary,
         name_ja, phones, websites, release, id, first_phone, geometry, source_url
     ),
     place.source_url,
-    left(located_municipality.lg_code, 2) as prefecture_code,
-    located_municipality.lg_code as local_government_code,
+    left(located_municipality.local_government_code, 2) as prefecture_code,
+    located_municipality.local_government_code as local_government_code,
     located_building.building_id,
-    {{ jis_mesh1('place.longitude', 'place.latitude') }} as mesh1,
-    {{ jis_mesh2('place.longitude', 'place.latitude') }} as mesh2,
-    {{ jis_mesh3('place.longitude', 'place.latitude') }} as mesh3,
+    {{ jis_mesh1('place.longitude', 'place.latitude') }} as mesh_80km_code,
+    {{ jis_mesh2('place.longitude', 'place.latitude') }} as mesh_10km_code,
+    {{ jis_mesh3('place.longitude', 'place.latitude') }} as mesh_1km_code,
     excluded.duplicate_of,
     place.geometry
 from place
