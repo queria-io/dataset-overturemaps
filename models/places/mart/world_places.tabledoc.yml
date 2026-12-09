@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 世界の POI
-description: |-
-  Overture Maps places テーマの配布範囲全体を収録します。1 行が 1 地点で、店舗のほか、学校や公園などの施設も含みます。
+title:
+  ja: 世界の POI
+  en: Points of interest worldwide
+description:
+  ja: |-
+    Overture Maps places テーマの配布範囲全体を収録します。1 行が 1 地点で、店舗のほか、学校や公園などの施設も含みます。
 
-  国コードは Overture の先頭の住所から取ります。住所に国コードが無い地点は NULL です。重複や閉店した施設を含みます。営業状態が NULL の施設は、営業しているか分かりません。
+    国コードは Overture の先頭の住所から取ります。住所に国コードが無い地点は NULL です。重複や閉店した施設を含みます。営業状態が NULL の施設は、営業しているかを判定できません。
 
-  `source_url` は配布ファイルの URL です。提供元とそのレコード ID は `sources` にあります。Foursquare 由来のデータには、データセットの説明にある NOTICE が適用されます。
+    `source_url` は配布ファイルの URL です。提供元とそのレコード ID は `sources` にあります。Foursquare 由来のデータには、データセットの説明にある NOTICE が適用されます。
+  en: |-
+    All places in the distribution of the Overture Maps places theme. Each row is one place, including shops, schools, parks, and other facilities.
+
+    The country code is taken from the first address in Overture. It is NULL for places whose address has no country code. Duplicates and closed places are included. For places whose operating status is NULL, it cannot be determined whether they are open.
+
+    `source_url` is the URL of the distribution file. The providers and their record IDs are in `sources`. The NOTICE in the dataset description applies to data derived from Foursquare.
 topics: [POI, 施設, 店舗, 飲食店, 地図]
 sources: [places]
 licenses: [CDLA-Permissive-2.0, Apache-2.0, CC0-1.0]

@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 日本の行政区画のポリゴン
-description: |-
-  Overture Maps divisions テーマの日本の区画のポリゴンです。1 行が 1 ポリゴンで、区画の名称と地方公共団体コードを持ちます。
+title:
+  ja: 日本の行政区画のポリゴン
+  en: Administrative division polygons in Japan
+description:
+  ja: |-
+    Overture Maps divisions テーマの日本の区画のポリゴンです。1 行が 1 ポリゴンで、区画の名称と地方公共団体コードを持ちます。
 
-  - 陸地だけの形（is_land）と領海を含む形（is_territorial）が別の行になることがあります。点を当てるときはどちらかに絞ってください
+    - 陸地だけの形（is_land）と領海を含む形（is_territorial）が別の行になることがあります。点がどの区画に入るかを判定するときは、どちらかに絞ってください
+  en: |-
+    Polygons of divisions in Japan from the Overture Maps divisions theme. Each row is one polygon, with the division name and local government code.
+
+    - A land-only shape (is_land) and a shape that includes territorial waters (is_territorial) can be separate rows. Filter to one of them when testing which division contains a point
 topics:
   - 行政区画
   - 市区町村

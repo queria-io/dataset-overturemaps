@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 道路網の辺
-description: |-
-  日本の道路網を経路計算に使える形にしたものです。道路を交差点ごとに区切った 1 本が 1 行で、徒歩・自転車・車で通れるかと車の一方通行を持ちます。
+title:
+  ja: 道路網の辺
+  en: Road network edges
+description:
+  ja: |-
+    日本の道路網を経路計算に使える形にしたものです。道路を交差点ごとに区切った 1 本が 1 行で、徒歩・自転車・車で通れるかと車の一方通行を持ちます。
 
-  - from_node と to_node が transportation.road_nodes を指します
-  - mesh_10km_code で絞ると周りの道だけを読めます
-  - 時間帯や車種の条件付きの規制は反映していません
+    - from_node と to_node が transportation.road_nodes を指します
+    - mesh_10km_code で絞ると周りの道だけを読めます
+    - 時間帯や車種の条件付きの規制は反映していません
+  en: |-
+    Japan's road network in a form that can be used for routing. Each row is one road segment split at intersections, with whether it can be traveled on foot, by bicycle, and by car, and one-way restrictions for cars.
+
+    - from_node and to_node refer to transportation.road_nodes
+    - Filtering by mesh_10km_code reads only the surrounding roads
+    - Restrictions that depend on time of day or vehicle type are not reflected
 topics:
   - 道路
   - 道路網
@@ -52,7 +61,7 @@ columns:
     description: 車で逆向きに通れるなら true
   - name: speed_limit_kmh
     title: 規制速度（km/h）
-    description: 区間全体に効く最高速度。生活道路ではほとんど NULL
+    description: 区間全体に適用される最高速度。生活道路ではほとんど NULL
   - name: is_bridge
     title: 橋
   - name: is_tunnel

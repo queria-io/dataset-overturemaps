@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 読んだファイル
-description: |-
-  places.place と places.world_places を作るときに読んだ Overture のリリースの配布ファイル（GeoParquet）の一覧です。1 行が 1 つのファイルです。
+title:
+  ja: 読んだファイル
+  en: Source files
+description:
+  ja: |-
+    places.place と places.world_places を作るときに読んだ Overture のリリースの配布ファイル（GeoParquet）の一覧です。1 行が 1 つのファイルです。
 
-  - place と world_places の source_url が、この表の source_url に当たります
-  - ファイルのサイズ・ETag・更新日時は S3 の一覧から取得します
-  - ファイル本体は保存していません。古いリリースは数か月で配布元から消えます
+    - place と world_places の source_url が、このテーブルの source_url と同じ値です
+    - ファイルのサイズ・ETag・更新日時は S3 の一覧から取得します
+    - ファイル本体は保存していません。古いリリースは数か月で配布元から消えます
+  en: |-
+    The list of Overture release files (GeoParquet) read to build places.place and places.world_places. Each row is one file.
+
+    - source_url in place and world_places is the same value as source_url in this table
+    - File size, ETag, and modification time are taken from the S3 listing
+    - The files themselves are not stored. Old releases are removed from the distribution site after a few months
 topics:
   - POI
   - 取得ファイル
