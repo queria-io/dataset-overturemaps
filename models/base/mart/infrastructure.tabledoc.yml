@@ -66,15 +66,15 @@ columns:
   - name: latitude
     title: 緯度
     description: 代表点（地物の上に取った点。点の地物ではその点）
-  - name: mesh1
+  - name: mesh_80km_code
     title: 1 次メッシュコード
     description: 代表点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
     entity: mesh
-  - name: mesh2
+  - name: mesh_10km_code
     title: 2 次メッシュコード
     description: 代表点が入る JIS X 0410 の 2 次メッシュ（約 10km 四方）
     entity: mesh
-  - name: mesh3
+  - name: mesh_1km_code
     title: 3 次メッシュコード
     description: 代表点が入る 3 次メッシュ（約 1km 四方）。行はこの順です
     entity: mesh
