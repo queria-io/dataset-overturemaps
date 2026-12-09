@@ -84,7 +84,7 @@ places の行数はリリース 2026-09-23.1、transportation と divisions の�
 
 - 1 行が `basic_category` ごとの既定の行（`taxonomy_primary` が NULL）か、その中で行き先の違う `taxonomy_primary` の行です（パン屋は飲食店でなく飲食料品小売業、郵便局は複合サービス事業、など）
 - `place` に当てるときは、`basic_category` と `taxonomy_primary` の両方が合う行があればそちらを、なければ既定の行を使います。`taxonomy_primary` の行の空の値は既定の行を打ち消します（ATM の産業分類を空にするなど）
-- 産業分類の名前は e_stat の `code.industry`（`revision = 2023`、`level` が `'major'` か `'middle'`）を `code` で引きます。山・川・公園・ATM・駐車場のように事業所でないものと、分類の粗さで当てられないものは NULL です。Overture の分類は事業所の業態を名前と提供元から推定したもので、統計調査の格付けとは一致しないことがあります
+- 産業分類の名前は e_stat の `code.industries`（`revision = 2023`、`level` が `'major'` か `'middle'`）を `code` で引きます。山・川・公園・ATM・駐車場のように事業所でないものと、分類の粗さで当てられないものは NULL です。Overture の分類は事業所の業態を名前と提供元から推定したもので、統計調査の格付けとは一致しないことがあります
 - `osm_tag` は施設の種類に当たる OpenStreetMap の主なタグを「キー=値」で 1 つ持ちます。alltheplaces データセットのように OpenStreetMap のタグで分類する施設のデータと照合するときに使います
 - `is_unattended` は ATM・自動販売機・宅配ロッカー・駐車場・公衆トイレ・EV 充電器など、人のいない設備で true です。店舗として数えるときは false の分類に絞ってください
 
