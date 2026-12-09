@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 日本の建物の部分
-description: |-
-  建物の部分（高層部・低層部・塔屋など）です。1 行が 1 部分で、building_id が buildings.building の建物を指します。
+title:
+  ja: 日本の建物の部分
+  en: Building parts in Japan
+description:
+  ja: |-
+    建物の部分（高層部・低層部・塔屋など）です。1 行が 1 部分で、building_id が buildings.building の建物を指します。
 
-  - ほとんどが OpenStreetMap 由来です
+    - ほとんどが OpenStreetMap 由来です
+  en: |-
+    Parts of buildings, such as upper sections, lower sections, and penthouses. Each row is one part, and building_id refers to a building in buildings.building.
+
+    - Almost all of them come from OpenStreetMap
 topics:
   - 建物
   - 高さ

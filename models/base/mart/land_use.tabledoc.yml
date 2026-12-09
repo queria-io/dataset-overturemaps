@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 日本の土地利用
-description: |-
-  Overture Maps base テーマの日本の土地利用です。1 行が 1 区画で、住宅地・農地・公園・学校の敷地・墓地などを面で持ちます。
+title:
+  ja: 日本の土地利用
+  en: Land use in Japan
+description:
+  ja: |-
+    Overture Maps base テーマの日本の土地利用です。1 行が 1 区画で、住宅地・農地・公園・学校の敷地・墓地などを面で持ちます。
 
-  - 元はほぼ OpenStreetMap で、描かれている範囲は地域によって差が大きいです。市区町村全体の土地利用の割合を出す用途には向きません
-  - 市区町村コードは代表点の市区町村の 1 つだけです
-  - land_use_id は 2026-09 のリリースで全件振り直されました
+    - 元はほぼ OpenStreetMap で、描かれている範囲は地域によって差が大きいです。市区町村全体の土地利用の割合を出す用途には向きません
+    - 市区町村コードは代表点の市区町村の 1 つだけです
+    - land_use_id は 2026-09 のリリースで全件振り直されました
+  en: |-
+    Land use in Japan from the Overture Maps base theme. Each row is one parcel of land: residential areas, farmland, parks, school grounds, cemeteries, and so on, as polygons.
+
+    - The source is almost entirely OpenStreetMap, and the mapped extent differs greatly by area. It is not suitable for calculating the share of land use in a whole municipality
+    - The municipality code is the single municipality that contains the representative point
+    - land_use_id was reassigned for all rows in the 2026-09 release
 topics:
   - 土地利用
   - 農地

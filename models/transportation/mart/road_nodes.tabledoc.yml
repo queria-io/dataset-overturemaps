@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 道路網の節点
-description: |-
-  日本の道路網の節点（交差点と道の端）です。transportation.road_edges の from_node / to_node がこの node_id を指します。
+title:
+  ja: 道路網の節点
+  en: Road network nodes
+description:
+  ja: |-
+    日本の道路網の節点（交差点と道の端）です。transportation.road_edges の from_node / to_node がこの node_id を指します。
 
-  - node_id はリリースごとに振り直します。リリースをまたいで同じ点を追うときは gers_id を使ってください
+    - node_id はリリースごとに振り直します。リリースをまたいで同じ点を追うときは gers_id を使ってください
+  en: |-
+    The nodes of Japan's road network (intersections and road ends). from_node and to_node of transportation.road_edges refer to this node_id.
+
+    - node_id is reassigned in each release. To follow the same point across releases, use gers_id
 topics:
   - 道路
   - 交差点
@@ -20,7 +27,7 @@ columns:
     description: 2 次メッシュの順の整数。リリースごとに振り直します
   - name: gers_id
     title: GERS ID
-    description: Overture の connector の ID（Overture の connector の id）
+    description: Overture の connector の id
   - name: longitude
     title: 経度
   - name: latitude

@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: overturemaps
-title: Overture Maps
-description: |-
-  Overture Maps Foundation が公開する世界の POI と、日本の POI・道路網・行政区画・建物・設備・土地利用です。毎月、Overture の最新リリースから取得し直します。日本向けのテーブルには市区町村コードとメッシュコードを付けています。
+title:
+  ja: Overture Maps
+  en: Overture Maps
+description:
+  ja: |-
+    Overture Maps Foundation が公開する世界の POI と、日本の POI・道路網・行政区画・建物・設備・土地利用です。毎月、Overture の最新リリースから取得し直します。日本向けのテーブルには市区町村コードとメッシュコードを付けています。
 
-  出典：Overture Maps Foundation, overturemaps.org。提供元ごとのライセンスと Foursquare の NOTICE はデータセットの説明にあります。Queria が加工したものです。
+    出典：Overture Maps Foundation, overturemaps.org。提供元ごとのライセンスと Foursquare の NOTICE はデータセットの説明にあります。Queria が加工したものです。
+  en: |-
+    Points of interest (POIs) worldwide, and POIs, road networks, administrative divisions, buildings, infrastructure and land use in Japan, published by the Overture Maps Foundation. Every month, they are retrieved again from the latest Overture release. The tables for Japan have municipality codes and mesh codes.
+
+    Source: Overture Maps Foundation, overturemaps.org. The license of each provider and the Foursquare NOTICE are in the dataset description. Processed by Queria.
 image: cover.png
 topics:
   - POI

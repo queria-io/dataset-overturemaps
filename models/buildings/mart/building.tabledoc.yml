@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 日本の建物
-description: |-
-  Overture Maps buildings テーマの日本の建物です。1 行が 1 棟で、外形・高さ・階数・用途と、市区町村コード・メッシュコードを持ちます。
+title:
+  ja: 日本の建物
+  en: Buildings in Japan
+description:
+  ja: |-
+    Overture Maps buildings テーマの日本の建物です。1 行が 1 棟で、外形・高さ・階数・用途と、市区町村コード・メッシュコードを持ちます。
 
-  - 高さや階数を持つのは OpenStreetMap 由来の一部（約 420 万棟）だけです
-  - 市区町村コードとメッシュコードは外形の重心から付けています
+    - 高さや階数を持つのは OpenStreetMap 由来の一部（約 420 万棟）だけです
+    - 市区町村コードとメッシュコードは外形の重心から付けています
+  en: |-
+    Buildings in Japan from the Overture Maps buildings theme. Each row is one building, with its footprint, height, number of floors, use, municipality code, and mesh code.
+
+    - Only a part of the buildings from OpenStreetMap (about 4.2 million) have a height or number of floors
+    - Municipality codes and mesh codes are assigned from the centroid of the footprint
 topics:
   - 建物
   - 建物 ID
