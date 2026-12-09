@@ -20,9 +20,9 @@ select
     operating_status,
     brand.names.primary as brand_name,
     brand.wikidata as brand_wikidata,
-    addresses[1].freeform as address,
-    addresses[1].locality as address_locality,
-    addresses[1].region as address_region,
+    addresses[1].freeform as full_address,
+    addresses[1].locality as city_and_county,
+    addresses[1].region as prefecture,
     addresses[1].postcode as postal_code,
     array_to_string(phones, ' ') as phones,
     -- 重複の判定にだけ使う。1 つの番号の中にも空白がある（+81 3-…）ので、つないだ phones からは切り出せない

@@ -4,7 +4,7 @@
    落ちたときの行が、対応表に足す分類とその件数。 #}
 
 with category as (
-    select distinct basic_category from {{ ref('category') }}
+    select distinct basic_category from {{ ref('categories') }}
 )
 
 select place.basic_category, count(*) as places

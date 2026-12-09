@@ -10,7 +10,7 @@ with major_range(industry_major_code, code_from, code_to) as (
 )
 
 select category.*
-from {{ ref('category') }} as category
+from {{ ref('categories') }} as category
 left join major_range using (industry_major_code)
 where category.industry_code is not null
   and (

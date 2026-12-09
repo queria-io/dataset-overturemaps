@@ -24,9 +24,9 @@ columns:
   - { name: confidence, title: 実在の確からしさ }
   - { name: operating_status, title: 営業状態 }
   - { name: brand_name, title: ブランド名 }
-  - { name: address, title: 住所 }
-  - { name: address_locality, title: 自治体 }
-  - { name: address_region, title: 州・地方 }
+  - { name: full_address, title: 住所 }
+  - { name: locality, title: 自治体 }
+  - { name: region, title: 州・地方 }
   - { name: postal_code, title: 郵便番号 }
   - { name: websites, title: Web サイト一覧 }
   - { name: phones, title: 電話番号一覧 }

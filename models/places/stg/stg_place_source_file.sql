@@ -1,7 +1,7 @@
 {# 読んだファイルの一覧を型付けする #}
 
 select
-    url,
+    url as source_url,
     page_url,
     bytes,
     cast(retrieved_at as timestamptz) as retrieved_at,

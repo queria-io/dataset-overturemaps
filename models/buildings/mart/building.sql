@@ -11,17 +11,17 @@ with building as not materialized (
 ),
 
 municipality as (
-    select local_government_code as lg_code, subtype = 'macrohood' as is_ward, geometry
+    select local_government_code, subtype = 'macrohood' as is_ward, geometry
     from {{ ref('division_area') }}
     where is_municipality and is_land
 ),
 
 located as (
-    -- 都道府県コードは別の arg_max で取らず lg_code の先頭 2 桁から出す。同じ is_ward の
+    -- 都道府県コードは別の arg_max で取らず local_government_code の先頭 2 桁から出す。同じ is_ward の
     -- ポリゴンに重なって入る建物では、arg_max ごとに違う行を選んで両者が食い違いうる
     select
         building.building_id,
-        arg_max(municipality.lg_code, municipality.is_ward) as lg_code
+        arg_max(municipality.local_government_code, municipality.is_ward) as local_government_code
     from building
     join municipality on st_contains(municipality.geometry, building.centroid)
     group by building.building_id
@@ -41,15 +41,15 @@ select
     building.roof_shape,
     building.source_dataset,
     building.area_m2,
-    left(located.lg_code, 2) as prefecture_code,
-    located.lg_code as local_government_code,
+    left(located.local_government_code, 2) as prefecture_code,
+    located.local_government_code as local_government_code,
     st_x(building.centroid) as longitude,
     st_y(building.centroid) as latitude,
-    {{ jis_mesh1('st_x(building.centroid)', 'st_y(building.centroid)') }} as mesh1,
-    {{ jis_mesh2('st_x(building.centroid)', 'st_y(building.centroid)') }} as mesh2,
-    {{ jis_mesh3('st_x(building.centroid)', 'st_y(building.centroid)') }} as mesh3,
+    {{ jis_mesh1('st_x(building.centroid)', 'st_y(building.centroid)') }} as mesh_80km_code,
+    {{ jis_mesh2('st_x(building.centroid)', 'st_y(building.centroid)') }} as mesh_10km_code,
+    {{ jis_mesh3('st_x(building.centroid)', 'st_y(building.centroid)') }} as mesh_1km_code,
     building.geometry,
     building.release
 from building
 left join located using (building_id)
-order by mesh3, building.building_id
+order by mesh_1km_code, building.building_id

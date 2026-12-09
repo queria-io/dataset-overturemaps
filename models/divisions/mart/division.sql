@@ -21,7 +21,7 @@ lg_code as (
     select *
     from {{ ref('stg_lg_code') }}
     -- 北方領土の 6 村は Overture に区画が無く、国後島の泊村は北海道の泊村と名前が重なる
-    where not (code_type = 'municipality' and lg_code between '016951' and '017001')
+    where not (code_type = 'municipality' and local_government_code between '016951' and '017001')
 ),
 
 candidate as (
@@ -39,7 +39,7 @@ candidate as (
 ),
 
 municipality as (
-    select candidate.division_id, lg_code.lg_code
+    select candidate.division_id, lg_code.local_government_code
     from candidate
     join lg_code using (prefecture, city)
     where lg_code.code_type in ('municipality', 'ward')
@@ -55,7 +55,7 @@ representative as (
     from municipality
     left join (select distinct division_id from {{ ref('stg_division_area') }}) as area using (division_id)
     qualify row_number() over (
-        partition by municipality.lg_code
+        partition by municipality.local_government_code
         order by area.division_id is not null desc, municipality.division_id
     ) = 1
 ),
@@ -66,7 +66,7 @@ ancestor as (
 ),
 
 nearest as (
-    select ancestor.division_id, arg_max(municipality.lg_code, ancestor.depth) as lg_code
+    select ancestor.division_id, arg_max(municipality.local_government_code, ancestor.depth) as local_government_code
     from ancestor
     join municipality on municipality.division_id = ancestor.ancestor_id
     group by ancestor.division_id
@@ -79,8 +79,8 @@ select
     division.name,
     division.name_en,
     division.prefecture,
-    prefecture.pref_code as prefecture_code,
-    nearest.lg_code as local_government_code,
+    prefecture.prefecture_code,
+    nearest.local_government_code,
     representative.division_id is not null as is_municipality,
     division.parent_division_id,
     array_to_string(list_transform(division.hierarchy[2:], lambda h: h.name), ' > ') as hierarchy_names,
@@ -88,8 +88,8 @@ select
     division.wikidata,
     st_x(division.geometry) as longitude,
     st_y(division.geometry) as latitude,
-    {{ jis_mesh1('st_x(division.geometry)', 'st_y(division.geometry)') }} as mesh1,
-    {{ jis_mesh2('st_x(division.geometry)', 'st_y(division.geometry)') }} as mesh2,
+    {{ jis_mesh1('st_x(division.geometry)', 'st_y(division.geometry)') }} as mesh_80km_code,
+    {{ jis_mesh2('st_x(division.geometry)', 'st_y(division.geometry)') }} as mesh_10km_code,
     division.geometry,
     division.release
 from division
@@ -97,4 +97,4 @@ left join lg_code as prefecture
     on prefecture.code_type = 'prefecture' and prefecture.prefecture = division.prefecture
 left join nearest using (division_id)
 left join representative using (division_id)
-order by mesh2, division.division_id
+order by mesh_10km_code, division.division_id
