@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 日本の POI
-description: |-
-  Overture Maps places テーマの日本の施設です。1 行が 1 施設で、名称・カテゴリ・住所・電話番号と、市区町村コード・メッシュコード・建物の ID を持ちます。
+title:
+  ja: 日本の POI
+  en: Points of interest in Japan
+description:
+  ja: |-
+    Overture Maps places テーマの日本の施設です。1 行が 1 施設で、名称・カテゴリ・住所・電話番号と、市区町村コード・メッシュコード・建物の ID を持ちます。
 
-  - 件数を数えるときは exclude_reason が NULL の行に絞ってください。重複や閉店した施設の行が残っています
-  - 営業状態（operating_status）はほとんどの行で空です
-  - source_licenses に Apache-2.0 を含む行には、データセットの説明にある Foursquare の NOTICE が適用されます
+    - 件数を集計するときは exclude_reason が NULL の行に絞ってください。重複や閉店した施設の行が残っています
+    - 営業状態（operating_status）はほとんどの行で空です
+    - source_licenses に Apache-2.0 を含む行には、データセットの説明にある Foursquare の NOTICE が適用されます
+  en: |-
+    Places in Japan from the Overture Maps places theme. Each row is one place, with its name, category, address, phone number, municipality code, mesh code, and building ID.
+
+    - To count places, filter to rows where exclude_reason is NULL. Rows for duplicates and closed places remain
+    - Operating status (operating_status) is empty in most rows
+    - The Foursquare NOTICE in the dataset description applies to rows whose source_licenses include Apache-2.0
 topics:
   - POI
   - 施設
@@ -23,9 +32,9 @@ columns:
   - name: name
     title: 名称
     description: 提供元が登録した主たる名称。日本語とは限らない
-  - name: address
+  - name: full_address
     title: 住所
-    description: 提供元が登録した住所の文字列。表記は提供元によって揃っていない
+    description: 提供元が登録した住所の文字列。表記は提供元によって統一されていない
   - name: confidence
     title: 確からしさ
     description: その施設が実在する確からしさを Overture が 0〜1 で推定した値
@@ -65,9 +74,9 @@ columns:
     title: ブランド名
   - name: brand_wikidata
     title: ブランドの Wikidata ID
-  - name: address_locality
+  - name: city_and_county
     title: 市区町村
-  - name: address_region
+  - name: prefecture
     title: 都道府県
   - name: postal_code
     title: 郵便番号
@@ -80,7 +89,7 @@ columns:
     description: このレコードに適用されるライセンス。「, 」区切り
   - name: source_url
     title: 元のファイルの URL
-    description: この行を読んだ Overture の配布ファイルの URL です。source_file の url に当たります
+    description: この行を読んだ Overture の配布ファイルの URL です。source_files の source_url と同じ値です
   - name: prefecture_code
     title: 都道府県コード
     description: 2 桁。都道府県で絞るときはこちらを使います
@@ -92,15 +101,15 @@ columns:
   - name: building_id
     title: 建物の GERS ID
     description: 施設の位置が入る建物の building_id
-  - name: mesh1
+  - name: mesh_80km_code
     title: 1 次メッシュコード
     description: 施設の位置が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
     entity: mesh
-  - name: mesh2
+  - name: mesh_10km_code
     title: 2 次メッシュコード
     description: 施設の位置が入る JIS X 0410 の 2 次メッシュ（約 10km 四方）
     entity: mesh
-  - name: mesh3
+  - name: mesh_1km_code
     title: 3 次メッシュコード
     description: 施設の位置が入る JIS X 0410 の 3 次メッシュ（基準地域メッシュ、約 1km 四方）
     entity: mesh

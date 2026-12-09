@@ -9,13 +9,13 @@ with infrastructure as not materialized (
 ),
 
 municipality as (
-    select local_government_code as lg_code, subtype = 'macrohood' as is_ward, geometry
+    select local_government_code, subtype = 'macrohood' as is_ward, geometry
     from {{ ref('division_area') }}
     where is_municipality and is_land
 ),
 
 located as (
-    select infrastructure.infrastructure_id, arg_max(municipality.lg_code, municipality.is_ward) as lg_code
+    select infrastructure.infrastructure_id, arg_max(municipality.local_government_code, municipality.is_ward) as local_government_code
     from infrastructure
     join municipality on st_contains(municipality.geometry, infrastructure.point)
     group by infrastructure.infrastructure_id
@@ -23,15 +23,15 @@ located as (
 
 select
     infrastructure.* exclude (point, geometry, release),
-    left(located.lg_code, 2) as prefecture_code,
-    located.lg_code as local_government_code,
+    left(located.local_government_code, 2) as prefecture_code,
+    located.local_government_code as local_government_code,
     st_x(infrastructure.point) as longitude,
     st_y(infrastructure.point) as latitude,
-    {{ jis_mesh1('st_x(infrastructure.point)', 'st_y(infrastructure.point)') }} as mesh1,
-    {{ jis_mesh2('st_x(infrastructure.point)', 'st_y(infrastructure.point)') }} as mesh2,
-    {{ jis_mesh3('st_x(infrastructure.point)', 'st_y(infrastructure.point)') }} as mesh3,
+    {{ jis_mesh1('st_x(infrastructure.point)', 'st_y(infrastructure.point)') }} as mesh_80km_code,
+    {{ jis_mesh2('st_x(infrastructure.point)', 'st_y(infrastructure.point)') }} as mesh_10km_code,
+    {{ jis_mesh3('st_x(infrastructure.point)', 'st_y(infrastructure.point)') }} as mesh_1km_code,
     infrastructure.geometry,
     infrastructure.release
 from infrastructure
 left join located using (infrastructure_id)
-order by mesh3, infrastructure.infrastructure_id
+order by mesh_1km_code, infrastructure.infrastructure_id

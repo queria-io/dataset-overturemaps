@@ -1,0 +1,53 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: Overture Maps の施設の分類と産業分類の対応表
+  en: Mapping from Overture Maps place categories to industry classification
+description:
+  ja: |-
+    Overture の施設の分類を、日本標準産業分類の大分類・中分類、OpenStreetMap のタグ、無人の設備かどうかに対応付けたテーブルです。1 行が basic_category の既定の行か、その中で taxonomy_primary ごとに対応先が異なる行です。
+
+    - Queria が手作業で対応付けたもので、公式の対応ではありません
+    - place と対応付けるときは、basic_category と taxonomy_primary の両方が合う行を優先し、なければ既定の行を使います
+  en: |-
+    A mapping from Overture place categories to the major and middle divisions of the Japan Standard Industrial Classification, OpenStreetMap tags, and whether the place is unattended. Each row is either the default row of a basic_category, or a row within it that maps a specific taxonomy_primary differently.
+
+    - The mapping was made by hand by Queria and is not an official correspondence
+    - When matching to place, rows that match both basic_category and taxonomy_primary take priority, and the default row is used otherwise
+topics:
+  - POI
+  - 施設
+  - 店舗
+  - 産業分類
+  - 対応表
+  - OpenStreetMap
+  - Overture Maps
+sources:
+  - places
+  - id: r05index
+    url: https://www.soumu.go.jp/toukei_toukatsu/index/seido/sangyo/R05index.htm
+  - id: h25index
+    url: https://www.soumu.go.jp/toukei_toukatsu/index/seido/sangyo/H25index.htm
+columns:
+  - name: basic_category
+    title: Overture の基本分類
+    description: place の basic_category と同じ値
+    dimension: categorical
+  - name: taxonomy_primary
+    title: Overture の詳細分類
+    description: NULL の行は basic_category の既定の行
+  - name: industry_major_code
+    title: 産業大分類コード
+    description: 日本標準産業分類（第14回改定）の大分類（A〜T）
+  - name: industry_code
+    title: 産業中分類コード
+    description: 日本標準産業分類（第14回改定）の中分類（2 桁）
+  - name: osm_tag
+    title: OpenStreetMap のタグ
+    description: OpenStreetMap の主なタグ（amenity=restaurant など）
+  - name: is_unattended
+    title: 無人の設備か
+    description: ATM・自動販売機・駐車場など、人のいない設備なら true
+  - name: industry_detail_code
+    title: 産業細分類コード
+    description: 日本標準産業分類（第13回改定、平成 25 年）の細分類（4 桁）。令和 3 年経済センサス‐活動調査と同じ改定。分類の名前と中身から 1 つに決まるものだけに当て、決まらなければ NULL。名前は e_stat の code.industries（revision が 2013、level が detail の行）にある。改定が違うので、頭 2 桁が industry_code と一致しない行がある
+    dimension: categorical

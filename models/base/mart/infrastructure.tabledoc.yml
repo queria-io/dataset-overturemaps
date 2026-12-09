@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 日本の設備
-description: |-
-  Overture Maps base テーマの日本の設備です。1 行が 1 地物で、バス停・信号・横断歩道・駐車場・橋・送電線・ベンチなどを点・線・面で持ちます。
+title:
+  ja: 日本の設備
+  en: Infrastructure in Japan
+description:
+  ja: |-
+    Overture Maps base テーマの日本の設備です。1 行が 1 地物で、バス停・信号・横断歩道・駐車場・橋・送電線・ベンチなどを点・線・面で持ちます。
 
-  - 元はほぼ OpenStreetMap で、地域によって網羅の度合いが違います
-  - 市区町村コードとメッシュコードは、地物の上に取った代表点から付けています
-  - infrastructure_id は 2026-09 のリリースで全件振り直されました
+    - 元はほぼ OpenStreetMap で、地域によって網羅の度合いが違います
+    - 市区町村コードとメッシュコードは、地物の上に取った代表点から付けています
+    - infrastructure_id は 2026-09 のリリースで全件振り直されました
+  en: |-
+    Infrastructure in Japan from the Overture Maps base theme. Each row is one feature: bus stops, traffic signals, crosswalks, parking lots, bridges, power lines, benches, and so on, as points, lines, and polygons.
+
+    - The source is almost entirely OpenStreetMap, and coverage differs by area
+    - Municipality codes and mesh codes are assigned from a representative point taken on each feature
+    - infrastructure_id was reassigned for all rows in the 2026-09 release
 topics:
   - インフラ
   - 設備
@@ -66,15 +75,15 @@ columns:
   - name: latitude
     title: 緯度
     description: 代表点（地物の上に取った点。点の地物ではその点）
-  - name: mesh1
+  - name: mesh_80km_code
     title: 1 次メッシュコード
     description: 代表点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
     entity: mesh
-  - name: mesh2
+  - name: mesh_10km_code
     title: 2 次メッシュコード
     description: 代表点が入る JIS X 0410 の 2 次メッシュ（約 10km 四方）
     entity: mesh
-  - name: mesh3
+  - name: mesh_1km_code
     title: 3 次メッシュコード
     description: 代表点が入る 3 次メッシュ（約 1km 四方）。行はこの順です
     entity: mesh

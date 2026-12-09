@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 日本の行政区画
-description: |-
-  Overture Maps divisions テーマの日本の区画に、地方公共団体コードを付けたものです。1 行が 1 区画で、都道府県・市区町村・政令市の区・町丁・字の代表点を持ちます。
+title:
+  ja: 日本の行政区画
+  en: Administrative divisions in Japan
+description:
+  ja: |-
+    Overture Maps divisions テーマの日本の区画に、地方公共団体コードを付けたものです。1 行が 1 区画で、都道府県・市区町村・政令市の区・町丁・字の代表点を持ちます。
 
-  - 市区町村そのものの行は is_municipality が true です
-  - 町丁・字の行には、その区画が属する市区町村のコードが入ります
-  - ポリゴンは divisions.division_area にあります
+    - 市区町村そのものの行は is_municipality が true です
+    - 町丁・字の行には、その区画が属する市区町村のコードが入ります
+    - ポリゴンは divisions.division_area にあります
+  en: |-
+    Divisions in Japan from the Overture Maps divisions theme, with local government codes added. Each row is one division, with the representative point of a prefecture, municipality, ward of a designated city, town block, or section.
+
+    - Rows for the municipality itself have is_municipality true
+    - Rows for town blocks and sections hold the code of the municipality they belong to
+    - Polygons are in divisions.division_area
 topics:
   - 行政区画
   - 市区町村
@@ -64,11 +73,11 @@ columns:
     title: 経度
   - name: latitude
     title: 緯度
-  - name: mesh1
+  - name: mesh_80km_code
     title: 1 次メッシュコード
     description: 代表点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
     entity: mesh
-  - name: mesh2
+  - name: mesh_10km_code
     title: 2 次メッシュコード
     description: 代表点が入る JIS X 0410 の 2 次メッシュ（約 10km 四方）。行はこの順に並んでいる
     entity: mesh
