@@ -60,6 +60,12 @@ columns:
   - name: id
     title: GERS ID
     description: Overture の GERS ID。リリースをまたいで同じ施設に同じ ID
+  - name: first_seen_date
+    title: 初めて見えた日
+    description: この ID が Overture に初めて現れたリリースの日付（GERS の台帳）。台帳は 2025-06-25 のリリースからなので、2025-06-25 はその日かそれより前を表す。実際の開店日ではない。台帳に無い ID は NULL
+  - name: last_changed_date
+    title: 最後に変わった日
+    description: この ID の名称・位置などが最後に変わったリリースの日付（GERS の台帳）。2025-06-25 はその日かそれより前を表す
   - name: name_en
     title: 名称（英語）
     description: 言語別の名称のうち英語
