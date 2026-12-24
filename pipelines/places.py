@@ -11,6 +11,8 @@ bbox には韓国・ロシア極東・中国の一部が入るので、住所の
 出力:
 - data/places/place.parquet（1行 = 1 POI）。各行は読んだファイルの URL を source_url に持つ
 - data/places/place_world.parquet（配布範囲全体）。地図と検索に使う列、提供元、リリースを持つ
+- data/places/place_registry.parquet（1行 = 日本の範囲の places の GERS ID）。GERS の台帳（registry）から、
+  ID が初めて現れたリリース・最後に変わったリリースを取る。台帳は 2025-06-25 のリリースから
 - data/places/source_file.parquet（1行 = 読んだリリースの 1 ファイル）。S3 の一覧の URL・サイズ・ETag・
   更新日時を書く。sha256 は保存しない
 
@@ -142,6 +144,33 @@ def extract_places(release: str, output: Path) -> int:
     return con.execute(f"SELECT count(*) FROM '{output}'").fetchone()[0]
 
 
+def extract_place_registry(output: Path) -> int:
+    """GERS の台帳から、日本の範囲にある places の ID の行を取り出す。
+
+    台帳は全テーマの ID が 1 つの表（約 35 億行）にあり、bbox にも id にも統計が無いので全体を読む。
+    今のリリースに無い ID は path と bbox が空なので、ここには入らない。
+    """
+    urls = [row["url"] for row in list_files("registry/")]
+    if not urls:
+        raise RuntimeError("no file in the GERS registry")
+    con = connect_overture()
+    # 読む時間の大半は応答待ちなので、コアの数より多く並べて読む
+    con.execute("SET threads = 16")
+    con.execute(
+        f"""
+        COPY (
+            SELECT id, version, first_seen, last_seen, last_changed
+            FROM read_parquet({urls})
+            WHERE path LIKE 'theme=places/%'
+              AND bbox.xmin BETWEEN {JAPAN_BBOX['xmin']} AND {JAPAN_BBOX['xmax']}
+              AND bbox.ymin BETWEEN {JAPAN_BBOX['ymin']} AND {JAPAN_BBOX['ymax']}
+            ORDER BY id
+        ) TO '{output}' (FORMAT parquet, COMPRESSION zstd)
+        """
+    )
+    return con.execute(f"SELECT count(*) FROM '{output}'").fetchone()[0]
+
+
 def extract_world_places(
     con: duckdb.DuckDBPyConnection, release: str, sources: dict[str, str], output: Path
 ) -> int:
@@ -207,6 +236,11 @@ def download_places(release: str) -> None:
     logger.info("places: %d rows", rows)
     if rows == 0:
         raise RuntimeError(f"release {release} has no place in Japan")
+
+    registry_rows = extract_place_registry(OUTPUT_DIR / "place_registry.parquet")
+    logger.info("places registry: %d rows", registry_rows)
+    if registry_rows < rows:
+        raise RuntimeError(f"the GERS registry has fewer places ({registry_rows}) than the Japan extract ({rows})")
 
     world_rows = download_world_places(release, files, OUTPUT_DIR / "place_world.parquet")
     logger.info("places world: %d rows", world_rows)

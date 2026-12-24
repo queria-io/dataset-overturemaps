@@ -158,6 +158,9 @@ select
     place.websites,
     place.release,
     place.id,
+    -- 台帳に無い ID（台帳とリリースの更新がずれたとき）は NULL
+    registry.first_seen_date,
+    registry.last_changed_date,
     place.* exclude (
         longitude, latitude, name, full_address, confidence, basic_category, taxonomy_primary,
         name_ja, phones, websites, release, id, first_phone, geometry, source_url
@@ -172,6 +175,7 @@ select
     excluded.duplicate_of,
     place.geometry
 from place
+left join {{ ref('stg_place_registry') }} as registry using (id)
 left join located_municipality using (id)
 left join located_building using (id)
 left join excluded using (id)
