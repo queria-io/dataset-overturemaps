@@ -92,6 +92,7 @@ contributors:
     url: https://www.soumu.go.jp/denshijiti/code.html
     roles: [rightsHolder]
 
+spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
   - name: places
