@@ -7,7 +7,7 @@
    heading を渡すと、向きを問わない規則に加えてその向きの規則も拾う。渡さなければ向きを問わない規則だけ。 #}
 
 {% macro access_rule(rules, modes, heading=none) -%}
-    list_filter({{ rules }}, r ->
+    list_filter({{ rules }}, lambda r:
         r.between is null
         and (r.when is null or (
             r.when.during is null and r.when.using is null
