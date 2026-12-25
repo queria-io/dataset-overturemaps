@@ -64,7 +64,7 @@ def extract_lg_code(output: Path, storage: str = queria.DEFAULT_STORAGE) -> int:
         ) TO '{output}' (FORMAT parquet)
         """
     )
-    return con.sql(f"SELECT count(*) FROM '{output}'").fetchone()[0]
+    return con.sql(f"SELECT count(*) FROM '{output}'").fetchall()[0][0]
 
 
 def download_divisions(release: str) -> None:
