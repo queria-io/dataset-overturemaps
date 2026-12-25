@@ -26,105 +26,225 @@ spatial_coverage: [JP]
 primary_key: [id]
 columns:
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: name
-    title: 名称
-    description: 提供元が登録した主たる名称。日本語とは限らない
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 提供元が登録した主たる名称。日本語とは限らない
+      en: Primary name registered by the provider. Not necessarily in Japanese
   - name: full_address
-    title: 住所
-    description: 提供元が登録した住所の文字列。表記は提供元によって統一されていない
+    title:
+      ja: 住所
+      en: Address
+    description:
+      ja: 提供元が登録した住所の文字列。表記は提供元によって統一されていない
+      en: Address string registered by the provider. Notation is not standardized across providers
   - name: confidence
-    title: 確からしさ
-    description: その施設が実在する確からしさを Overture が 0〜1 で推定した値
+    title:
+      ja: 確からしさ
+      en: Likelihood
+    description:
+      ja: その施設が実在する確からしさを Overture が 0〜1 で推定した値
+      en: Overture's estimate, from 0 to 1, of the likelihood that the facility actually exists
   - name: basic_category
-    title: 基本カテゴリ
-    description: 大まかなカテゴリ（restaurant・cafe・hospital など）
+    title:
+      ja: 基本カテゴリ
+      en: Basic category
+    description:
+      ja: 大まかなカテゴリ（restaurant・cafe・hospital など）
+      en: Rough category (restaurant, cafe, hospital, etc.)
     dimension: categorical
   - name: taxonomy_primary
-    title: カテゴリ
-    description: Overture の分類体系での主カテゴリ。basic_category より細かい
+    title:
+      ja: カテゴリ
+      en: Category
+    description:
+      ja: Overture の分類体系での主カテゴリ。basic_category より細かい
+      en: Primary category in Overture's classification system. Finer than basic_category
   - name: name_ja
-    title: 名称（日本語）
-    description: 言語別の名称のうち日本語
+    title:
+      ja: 名称（日本語）
+      en: Name (Japanese)
+    description:
+      ja: 言語別の名称のうち日本語
+      en: Japanese among the names by language
   - name: phones
-    title: 電話番号
-    description: 複数ある場合は半角スペース区切り
+    title:
+      ja: 電話番号
+      en: Phone number
+    description:
+      ja: 複数ある場合は半角スペース区切り
+      en: Separated by half-width spaces if there are several
   - name: websites
-    title: Web サイト
-    description: 複数ある場合は半角スペース区切り
+    title:
+      ja: Web サイト
+      en: Website
+    description:
+      ja: 複数ある場合は半角スペース区切り
+      en: Separated by half-width spaces if there are several
   - name: release
-    title: リリース
-    description: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+    title:
+      ja: リリース
+      en: Release
+    description:
+      ja: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+      en: Name of the Overture release that was imported (YYYY-MM-DD.N)
   - name: id
     title: GERS ID
-    description: Overture の GERS ID。リリースをまたいで同じ施設に同じ ID
+    description:
+      ja: Overture の GERS ID。リリースをまたいで同じ施設に同じ ID
+      en: Overture GERS ID. Same ID for the same facility across releases
   - name: first_seen_date
-    title: 初めて見えた日
-    description: この ID が Overture に初めて現れたリリースの日付（GERS の台帳）。台帳は 2025-06-25 のリリースからなので、2025-06-25 はその日かそれより前を表す。実際の開店日ではない。台帳に無い ID は NULL
+    title:
+      ja: 初めて見えた日
+      en: Date first seen
+    description:
+      ja: この ID が Overture に初めて現れたリリースの日付（GERS の台帳）。台帳は 2025-06-25 のリリースからなので、2025-06-25 はその日かそれより前を表す。実際の開店日ではない。台帳に無い ID は NULL
+      en: Date of the release in which this ID first appeared in Overture (GERS registry). The registry starts with the 2025-06-25 release, so 2025-06-25 means that date or earlier. Not the actual opening date. NULL for IDs not in the registry
   - name: last_changed_date
-    title: 最後に変わった日
-    description: この ID の名称・位置などが最後に変わったリリースの日付（GERS の台帳）。2025-06-25 はその日かそれより前を表す
+    title:
+      ja: 最後に変わった日
+      en: Date of last change
+    description:
+      ja: この ID の名称・位置などが最後に変わったリリースの日付（GERS の台帳）。2025-06-25 はその日かそれより前を表す
+      en: Date of the release in which the name, location, etc. of this ID last changed (GERS registry). 2025-06-25 means that date or earlier
   - name: name_en
-    title: 名称（英語）
-    description: 言語別の名称のうち英語
+    title:
+      ja: 名称（英語）
+      en: Name (English)
+    description:
+      ja: 言語別の名称のうち英語
+      en: English among the names by language
   - name: taxonomy_hierarchy
-    title: カテゴリの階層
-    description: 主カテゴリを最上位から並べたもの。「 > 」区切り
+    title:
+      ja: カテゴリの階層
+      en: Category level
+    description:
+      ja: 主カテゴリを最上位から並べたもの。「 > 」区切り
+      en: Primary category listed from the top level. Separated by " > "
   - name: operating_status
-    title: 営業状態
-    description: open・permanently_closed など。ほとんどの行で NULL
+    title:
+      ja: 営業状態
+      en: Business status
+    description:
+      ja: open・permanently_closed など。ほとんどの行で NULL
+      en: open, permanently_closed, etc. NULL in most rows
     dimension: categorical
   - name: brand_name
-    title: ブランド名
+    title:
+      ja: ブランド名
+      en: Brand name
   - name: brand_wikidata
-    title: ブランドの Wikidata ID
+    title:
+      ja: ブランドの Wikidata ID
+      en: Brand Wikidata ID
   - name: city_and_county
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: source_datasets
-    title: 提供元
-    description: 属性を提供したデータセット名。「, 」区切り
+    title:
+      ja: 提供元
+      en: Provider
+    description:
+      ja: 属性を提供したデータセット名。「, 」区切り
+      en: Names of the datasets that provided the attributes. Separated by ", "
   - name: source_licenses
-    title: ライセンス
-    description: このレコードに適用されるライセンス。「, 」区切り
+    title:
+      ja: ライセンス
+      en: License
+    description:
+      ja: このレコードに適用されるライセンス。「, 」区切り
+      en: License applied to this record. Separated by ", "
   - name: source_url
-    title: 元のファイルの URL
-    description: この行を読んだ Overture の配布ファイルの URL です。source_files の source_url と同じ値です
+    title:
+      ja: 元のファイルの URL
+      en: URL of the source file
+    description:
+      ja: この行を読んだ Overture の配布ファイルの URL です。source_files の source_url と同じ値です
+      en: URL of the Overture distribution file from which this row was read. Same value as source_url in source_files
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2 桁。都道府県で絞るときはこちらを使います
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2 桁。都道府県で絞るときはこちらを使います
+      en: 2 digits. Use this one when filtering by prefecture
     entity: prefecture
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6 桁。施設の位置が入る市区町村（政令市は区）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁。施設の位置が入る市区町村（政令市は区）
+      en: 6 digits. Municipality containing the facility location (ward for designated cities)
     entity: city
   - name: building_id
-    title: 建物の GERS ID
-    description: 施設の位置が入る建物の building_id
+    title:
+      ja: 建物の GERS ID
+      en: Building GERS ID
+    description:
+      ja: 施設の位置が入る建物の building_id
+      en: building_id of the building containing the facility location
   - name: mesh_80km_code
-    title: 1 次メッシュコード
-    description: 施設の位置が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+    title:
+      ja: 1 次メッシュコード
+      en: 1st-level mesh code
+    description:
+      ja: 施設の位置が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+      en: JIS X 0410 primary mesh (about 80 km square) containing the facility location
     entity: mesh
   - name: mesh_10km_code
-    title: 2 次メッシュコード
-    description: 施設の位置が入る JIS X 0410 の 2 次メッシュ（約 10km 四方）
+    title:
+      ja: 2 次メッシュコード
+      en: 2nd-level mesh code
+    description:
+      ja: 施設の位置が入る JIS X 0410 の 2 次メッシュ（約 10km 四方）
+      en: JIS X 0410 secondary mesh (about 10 km square) containing the facility location
     entity: mesh
   - name: mesh_1km_code
-    title: 3 次メッシュコード
-    description: 施設の位置が入る JIS X 0410 の 3 次メッシュ（基準地域メッシュ、約 1km 四方）
+    title:
+      ja: 3 次メッシュコード
+      en: 3rd-level mesh code
+    description:
+      ja: 施設の位置が入る JIS X 0410 の 3 次メッシュ（基準地域メッシュ、約 1km 四方）
+      en: JIS X 0410 tertiary mesh (standard regional mesh, about 1 km square) containing the facility location
     entity: mesh
   - name: duplicate_of
-    title: 重複先の GERS ID
-    description: 重複と判定したとき、残す側の行の id
+    title:
+      ja: 重複先の GERS ID
+      en: GERS ID of the duplicate target
+    description:
+      ja: 重複と判定したとき、残す側の行の id
+      en: id of the row to be kept when judged a duplicate
   - name: exclude_reason
-    title: 除く理由
-    description: 数えるときに除く理由（closed・duplicate・low_confidence）
+    title:
+      ja: 除く理由
+      en: Reason for exclusion
+    description:
+      ja: 数えるときに除く理由（closed・duplicate・low_confidence）
+      en: Reason for exclusion when counting (closed, duplicate, low_confidence)
   - name: geometry
-    title: ジオメトリ
-    description: 施設の位置を表す POINT
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 施設の位置を表す POINT
+      en: POINT representing the facility location

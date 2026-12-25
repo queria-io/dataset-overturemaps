@@ -29,25 +29,53 @@ sources:
     url: https://www.soumu.go.jp/toukei_toukatsu/index/seido/sangyo/H25index.htm
 columns:
   - name: basic_category
-    title: Overture の基本分類
-    description: place の basic_category と同じ値
+    title:
+      ja: Overture の基本分類
+      en: Overture basic classification
+    description:
+      ja: place の basic_category と同じ値
+      en: Same value as basic_category of place
     dimension: categorical
   - name: taxonomy_primary
-    title: Overture の詳細分類
-    description: NULL の行は basic_category の既定の行
+    title:
+      ja: Overture の詳細分類
+      en: Overture detailed category
+    description:
+      ja: NULL の行は basic_category の既定の行
+      en: NULL rows are the default rows of basic_category
   - name: industry_major_code
-    title: 産業大分類コード
-    description: 日本標準産業分類（第14回改定）の大分類（A〜T）
+    title:
+      ja: 産業大分類コード
+      en: Industry division code
+    description:
+      ja: 日本標準産業分類（第14回改定）の大分類（A〜T）
+      en: Japan Standard Industrial Classification (14th revision) major group (A to T)
   - name: industry_code
-    title: 産業中分類コード
-    description: 日本標準産業分類（第14回改定）の中分類（2 桁）
+    title:
+      ja: 産業中分類コード
+      en: Industry major group code
+    description:
+      ja: 日本標準産業分類（第14回改定）の中分類（2 桁）
+      en: Japan Standard Industrial Classification (14th revision) intermediate group (2 digits)
   - name: osm_tag
-    title: OpenStreetMap のタグ
-    description: OpenStreetMap の主なタグ（amenity=restaurant など）
+    title:
+      ja: OpenStreetMap のタグ
+      en: OpenStreetMap tags
+    description:
+      ja: OpenStreetMap の主なタグ（amenity=restaurant など）
+      en: Main OpenStreetMap tag (such as amenity=restaurant)
   - name: is_unattended
-    title: 無人の設備か
-    description: ATM・自動販売機・駐車場など、人のいない設備なら true
+    title:
+      ja: 無人の設備か
+      en: Whether unstaffed equipment
+    description:
+      ja: ATM・自動販売機・駐車場など、人のいない設備なら true
+      en: true for unattended equipment such as ATMs, vending machines and parking lots
   - name: industry_detail_code
-    title: 産業細分類コード
-    description: 日本標準産業分類（第13回改定、平成 25 年）の細分類（4 桁）。令和 3 年経済センサス‐活動調査と同じ改定。分類の名前と中身から 1 つに決まるものだけに当て、決まらなければ NULL。名前は e_stat の code.industries（revision が 2013、level が detail の行）にある。改定が違うので、頭 2 桁が industry_code と一致しない行がある
+    title:
+      ja: 産業細分類コード
+      en: Industry detailed class code
+    description:
+      ja: 日本標準産業分類（第13回改定、平成 25 年）の細分類（4 桁）。令和 3 年経済センサス‐活動調査と同じ改定。分類の名前と中身から 1 つに決まるものだけに当て、決まらなければ NULL。名前は e_stat の code.industries（revision が 2013、level が detail の行）にある。改定が違うので、頭 2 桁が industry_code と一致しない行がある
+      en: Japan Standard Industrial Classification (13th revision, Heisei 25) detailed group (4 digits). Same revision as the Reiwa 3 Economic Census for Business Activity. Assigned only where the classification name and content determine exactly one; NULL if not determined. Names are in code.industries of e_stat (rows where revision is 2013 and level is detail). Because the revision differs, in some rows the first 2 digits do not match industry_code
     dimension: categorical

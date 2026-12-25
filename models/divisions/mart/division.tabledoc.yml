@@ -29,61 +29,125 @@ primary_key: [division_id]
 columns:
   - name: division_id
     title: GERS ID
-    description: Overture の GERS ID。リリースをまたいで同じ区画に同じ ID
+    description:
+      ja: Overture の GERS ID。リリースをまたいで同じ区画に同じ ID
+      en: Overture GERS ID. Same ID for the same division across releases
   - name: subtype
-    title: 区画の種類
+    title:
+      ja: 区画の種類
+      en: Block type
     description: country・region・county・locality・macrohood・neighborhood・microhood
     dimension: categorical
   - name: class
-    title: 区画の分類
-    description: locality の city・town・village など
+    title:
+      ja: 区画の分類
+      en: Block classification
+    description:
+      ja: locality の city・town・village など
+      en: city, town, village, etc. of locality
     dimension: categorical
   - name: name
-    title: 名称
-    description: Overture の主たる名称。county はローマ字
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: Overture の主たる名称。county はローマ字
+      en: Primary name in Overture. county is in romaji
   - name: name_en
-    title: 名称（英語）
-    description: Overture が言語別に持つ名称のうち en。無ければ NULL
+    title:
+      ja: 名称（英語）
+      en: Name (English)
+    description:
+      ja: Overture が言語別に持つ名称のうち en。無ければ NULL
+      en: The en name among the names Overture holds by language. NULL if absent
   - name: prefecture
-    title: 都道府県名
-    description: 階層をさかのぼった都道府県（subtype = region）の名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 階層をさかのぼった都道府県（subtype = region）の名称
+      en: Name of the prefecture (subtype = region) reached by going up the hierarchy
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁。prefecture を地方公共団体コードの一覧と照合したもの
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁。prefecture を地方公共団体コードの一覧と照合したもの
+      en: 2 digits. prefecture matched against the list of local government codes
     entity: prefecture
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6 桁。町丁・字の行は属する市区町村（政令市は区）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁。町丁・字の行は属する市区町村（政令市は区）
+      en: 6 digits. For town and chome rows, the municipality they belong to (ward for designated cities)
     entity: city
   - name: is_municipality
-    title: 市区町村そのものか
-    description: 市区町村そのものの行なら true。1 つのコードに 1 行
+    title:
+      ja: 市区町村そのものか
+      en: Whether the row is a municipality itself
+    description:
+      ja: 市区町村そのものの行なら true。1 つのコードに 1 行
+      en: true for the row of the municipality itself. One row per code
   - name: parent_division_id
-    title: 親の GERS ID
-    description: 1つ上の区画の division_id
+    title:
+      ja: 親の GERS ID
+      en: Parent GERS ID
+    description:
+      ja: 1つ上の区画の division_id
+      en: division_id of the division one level up
   - name: hierarchy_names
-    title: 階層
-    description: 都道府県から自分までの区画の名称を「 > 」で区切ったもの（国は省く）
+    title:
+      ja: 階層
+      en: Hierarchy level
+    description:
+      ja: 都道府県から自分までの区画の名称を「 > 」で区切ったもの（国は省く）
+      en: Names of divisions from the prefecture down to itself, separated by " > " (the country is omitted)
   - name: population
-    title: 人口
-    description: OSM の population タグ由来。多くの行で NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: OSM の population タグ由来。多くの行で NULL
+      en: From the population tag of OSM. NULL in many rows
   - name: wikidata
     title: Wikidata ID
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: mesh_80km_code
-    title: 1 次メッシュコード
-    description: 代表点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+    title:
+      ja: 1 次メッシュコード
+      en: 1st-level mesh code
+    description:
+      ja: 代表点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+      en: JIS X 0410 1st-level mesh (about 80 km square) containing the representative point
     entity: mesh
   - name: mesh_10km_code
-    title: 2 次メッシュコード
-    description: 代表点が入る JIS X 0410 の 2 次メッシュ（約 10km 四方）。行はこの順に並んでいる
+    title:
+      ja: 2 次メッシュコード
+      en: 2nd-level mesh code
+    description:
+      ja: 代表点が入る JIS X 0410 の 2 次メッシュ（約 10km 四方）。行はこの順に並んでいる
+      en: JIS X 0410 2nd-level mesh (about 10 km square) containing the representative point. Rows are sorted in this order
     entity: mesh
   - name: geometry
-    title: ジオメトリ
-    description: 区画の代表点を表す POINT
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 区画の代表点を表す POINT
+      en: POINT representing the representative point of the block
   - name: release
-    title: リリース
-    description: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+    title:
+      ja: リリース
+      en: Release
+    description:
+      ja: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+      en: Name of the Overture release that was imported (YYYY-MM-DD.N)

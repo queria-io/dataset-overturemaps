@@ -22,19 +22,39 @@ sources: [places]
 primary_key: [source_url]
 columns:
   - name: source_url
-    title: 元のファイルの URL
-    description: 配布ファイルの URL
+    title:
+      ja: 元のファイルの URL
+      en: URL of the source file
+    description:
+      ja: 配布ファイルの URL
+      en: URL of distributed file
   - name: page_url
-    title: 掲載ページの URL
-    description: Overture Maps の places の説明ページ
+    title:
+      ja: 掲載ページの URL
+      en: URL of the posting page
+    description:
+      ja: Overture Maps の places の説明ページ
+      en: Description page of Overture Maps places
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: retrieved_at
-    title: 取得日時
-    description: S3 の一覧を取得した日時（UTC）
+    title:
+      ja: 取得日時
+      en: Retrieval date and time
+    description:
+      ja: S3 の一覧を取得した日時（UTC）
+      en: Date and time the S3 listing was retrieved (UTC)
   - name: etag
     title: ETag
-    description: S3 の一覧にある ETag
+    description:
+      ja: S3 の一覧にある ETag
+      en: ETag in the S3 listing
   - name: last_modified
-    title: 更新日時
-    description: S3 の一覧にある最終更新日時（UTC）
+    title:
+      ja: 更新日時
+      en: Update date and time
+    description:
+      ja: S3 の一覧にある最終更新日時（UTC）
+      en: Last modified date and time in the S3 listing (UTC)

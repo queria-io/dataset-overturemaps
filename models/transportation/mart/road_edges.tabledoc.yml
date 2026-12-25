@@ -28,66 +28,144 @@ spatial_coverage: [JP]
 primary_key: [edge_id]
 columns:
   - name: edge_id
-    title: 辺 ID
-    description: 2 次メッシュの順に振った整数。リリースごとに振り直す
+    title:
+      ja: 辺 ID
+      en: Edge ID
+    description:
+      ja: 2 次メッシュの順に振った整数。リリースごとに振り直す
+      en: Integer assigned in order of the second-level mesh. Reassigned at each release
   - name: from_node
-    title: 始点の節点 ID
-    description: road_nodes の node_id。線の向きの始点側
+    title:
+      ja: 始点の節点 ID
+      en: Start node ID
+    description:
+      ja: road_nodes の node_id。線の向きの始点側
+      en: node_id in road_nodes. The start-point side in the line direction
   - name: to_node
-    title: 終点の節点 ID
-    description: road_nodes の node_id。元の区間の線の向きの終点側
+    title:
+      ja: 終点の節点 ID
+      en: End node ID
+    description:
+      ja: road_nodes の node_id。元の区間の線の向きの終点側
+      en: node_id in road_nodes. The end-point side in the direction of the original segment's line
   - name: length_m
-    title: 長さ（m）
-    description: 楕円体の上で測った線の長さ
+    title:
+      ja: 長さ（m）
+      en: Length (m)
+    description:
+      ja: 楕円体の上で測った線の長さ
+      en: Length of the line measured on the ellipsoid
   - name: class
-    title: 道路の種類
-    description: motorway・primary・residential・footway など
+    title:
+      ja: 道路の種類
+      en: Road type
+    description:
+      ja: motorway・primary・residential・footway など
+      en: motorway, primary, residential, footway, etc.
     dimension: categorical
   - name: subclass
-    title: 道路の細分類
-    description: sidewalk・crosswalk・link など
+    title:
+      ja: 道路の細分類
+      en: Road subcategory
+    description:
+      ja: sidewalk・crosswalk・link など
+      en: sidewalk, crosswalk, link, etc.
     dimension: categorical
   - name: walk
-    title: 徒歩で通れる
-    description: 徒歩で通れるなら true
+    title:
+      ja: 徒歩で通れる
+      en: Passable on foot
+    description:
+      ja: 徒歩で通れるなら true
+      en: true if passable on foot
   - name: bike
-    title: 自転車で通れる
-    description: 自転車で通れるなら true
+    title:
+      ja: 自転車で通れる
+      en: Passable by bicycle
+    description:
+      ja: 自転車で通れるなら true
+      en: true if passable by bicycle
   - name: car_forward
-    title: 車で from_node から to_node へ通れる
-    description: 車で通れる道で、この向きの通行が禁止されていなければ true
+    title:
+      ja: 車で from_node から to_node へ通れる
+      en: Passable by car from from_node to to_node
+    description:
+      ja: 車で通れる道で、この向きの通行が禁止されていなければ true
+      en: true if the road is passable by car and travel in this direction is not prohibited
   - name: car_backward
-    title: 車で to_node から from_node へ通れる
-    description: 車で逆向きに通れるなら true
+    title:
+      ja: 車で to_node から from_node へ通れる
+      en: Passable by car from to_node to from_node
+    description:
+      ja: 車で逆向きに通れるなら true
+      en: true if passable by car in the reverse direction
   - name: speed_limit_kmh
-    title: 規制速度（km/h）
-    description: 区間全体に適用される最高速度。生活道路ではほとんど NULL
+    title:
+      ja: 規制速度（km/h）
+      en: Regulatory speed (km/h)
+    description:
+      ja: 区間全体に適用される最高速度。生活道路ではほとんど NULL
+      en: Maximum speed applying to the whole section. Mostly NULL on residential roads
   - name: is_bridge
-    title: 橋
+    title:
+      ja: 橋
+      en: Bridge
   - name: is_tunnel
-    title: トンネル
+    title:
+      ja: トンネル
+      en: Tunnel
   - name: is_link
-    title: ランプ・連絡路
+    title:
+      ja: ランプ・連絡路
+      en: Ramps and connecting roads
   - name: mesh_80km_code
-    title: 1 次メッシュコード
-    description: 線の中点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+    title:
+      ja: 1 次メッシュコード
+      en: 1st-level mesh code
+    description:
+      ja: 線の中点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+      en: JIS X 0410 1st-level mesh containing the midpoint of the line (about 80km square)
     entity: mesh
   - name: mesh_10km_code
-    title: 2 次メッシュコード
-    description: 線の中点が入る 2 次メッシュ（約 10km 四方）
+    title:
+      ja: 2 次メッシュコード
+      en: 2nd-level mesh code
+    description:
+      ja: 線の中点が入る 2 次メッシュ（約 10km 四方）
+      en: 2nd-level mesh containing the midpoint of the line (about 10km square)
     entity: mesh
   - name: gers_id
-    title: 元の区間の GERS ID
-    description: 区切る前の区間の ID（Overture の segment の id）
+    title:
+      ja: 元の区間の GERS ID
+      en: GERS ID of the source segment
+    description:
+      ja: 区切る前の区間の ID（Overture の segment の id）
+      en: ID of the section before splitting (id of the Overture segment)
   - name: from_at
-    title: 元の区間上の始点の位置
-    description: 元の区間の長さを 1 としたときの始点の位置（0〜1）
+    title:
+      ja: 元の区間上の始点の位置
+      en: Start position on the source segment
+    description:
+      ja: 元の区間の長さを 1 としたときの始点の位置（0〜1）
+      en: Position of the start point when the length of the original section is 1 (0 to 1)
   - name: to_at
-    title: 元の区間上の終点の位置
-    description: 元の区間の長さを 1 としたときの終点の位置（0〜1）
+    title:
+      ja: 元の区間上の終点の位置
+      en: End position on the source segment
+    description:
+      ja: 元の区間の長さを 1 としたときの終点の位置（0〜1）
+      en: Position of the end point when the length of the original section is 1 (0 to 1)
   - name: geometry
-    title: ジオメトリ
-    description: 辺の形を表す LINESTRING
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 辺の形を表す LINESTRING
+      en: LINESTRING representing the shape of the edge
   - name: release
-    title: リリース
-    description: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+    title:
+      ja: リリース
+      en: Release
+    description:
+      ja: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+      en: Name of the Overture release that was imported (YYYY-MM-DD.N)
