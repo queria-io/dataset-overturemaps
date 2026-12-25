@@ -1,4 +1,4 @@
 {{ config(materialized='ephemeral') }}
 
-select * replace ({{ without_crs() }})
+select *
 from read_parquet('data/places/place_world.parquet')
