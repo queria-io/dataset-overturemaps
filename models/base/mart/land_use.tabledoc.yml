@@ -29,68 +29,144 @@ primary_key: [land_use_id]
 columns:
   - name: land_use_id
     title: GERS ID
-    description: Overture の GERS ID。2026-09 に全件振り直されました
+    description:
+      ja: Overture の GERS ID。2026-09 に全件振り直されました
+      en: Overture GERS ID. All were reassigned in 2026-09
   - name: subtype
-    title: 種類の大分類
-    description: residential・agriculture・park・education など
+    title:
+      ja: 種類の大分類
+      en: Kind major category
+    description:
+      ja: residential・agriculture・park・education など
+      en: residential, agriculture, park, education, etc.
     dimension: categorical
   - name: class
-    title: 種類
-    description: residential・farmland・park・grass・school など
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: residential・farmland・park・grass・school など
+      en: residential, farmland, park, grass, school, etc.
     dimension: categorical
   - name: name
-    title: 名称
-    description: 主たる名称。名前の付いた地物だけ（公園名・学校名など）
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 主たる名称。名前の付いた地物だけ（公園名・学校名など）
+      en: Primary name. Only features with names (park names, school names, etc.)
   - name: level
-    title: 階層
-    description: 地面からの相対的な高さの順位（OSM の layer）。高架は正、地下は負。多くの行で NULL
+    title:
+      ja: 階層
+      en: Hierarchy level
+    description:
+      ja: 地面からの相対的な高さの順位（OSM の layer）。高架は正、地下は負。多くの行で NULL
+      en: Rank of height relative to the ground (OSM layer). Elevated is positive, underground is negative. NULL in many rows
   - name: surface
-    title: 表面の素材
-    description: 運動場の舗装の種類など。多くの行で NULL
+    title:
+      ja: 表面の素材
+      en: Surface material
+    description:
+      ja: 運動場の舗装の種類など。多くの行で NULL
+      en: Type of pavement of the sports ground, etc. NULL in many rows
   - name: elevation
-    title: 標高（m）
-    description: ほぼすべての行で NULL
+    title:
+      ja: 標高（m）
+      en: Elevation (m)
+    description:
+      ja: ほぼすべての行で NULL
+      en: NULL in almost all rows
   - name: wikidata
     title: Wikidata ID
-    description: 地物に紐づく Wikidata の項目。多くの行で NULL
+    description:
+      ja: 地物に紐づく Wikidata の項目。多くの行で NULL
+      en: Wikidata item linked to the feature. NULL in many rows
   - name: source_dataset
-    title: 提供元
-    description: 地物の提供元。日本ではほぼ OpenStreetMap
+    title:
+      ja: 提供元
+      en: Provider
+    description:
+      ja: 地物の提供元。日本ではほぼ OpenStreetMap
+      en: Provider of the feature. In Japan, mostly OpenStreetMap
   - name: geometry_type
-    title: 形状の種類
-    description: ほぼすべてが POLYGON・MULTIPOLYGON
+    title:
+      ja: 形状の種類
+      en: Type of shape
+    description:
+      ja: ほぼすべてが POLYGON・MULTIPOLYGON
+      en: Almost all are POLYGON or MULTIPOLYGON
   - name: area_m2
-    title: 面積（m²）
-    description: 外形の面積を楕円体の上で測ったもの。LINESTRING の区画は 0
+    title:
+      ja: 面積（m²）
+      en: Area (m²)
+    description:
+      ja: 外形の面積を楕円体の上で測ったもの。LINESTRING の区画は 0
+      en: Area of the outline measured on the ellipsoid. 0 for LINESTRING parcels
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁。代表点が入る市区町村の都道府県
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁。代表点が入る市区町村の都道府県
+      en: 2 digits. Prefecture of the municipality containing the representative point
     entity: prefecture
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6 桁。代表点が入る市区町村（政令市は区）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁。代表点が入る市区町村（政令市は区）
+      en: 6 digits. Municipality containing the representative point (ward for designated cities)
     entity: city
   - name: longitude
-    title: 経度
-    description: 代表点（区画の上に取った点）
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 代表点（区画の上に取った点）
+      en: Representative point (a point taken on the block)
   - name: latitude
-    title: 緯度
-    description: 代表点（区画の上に取った点）
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 代表点（区画の上に取った点）
+      en: Representative point (a point taken on the block)
   - name: mesh_80km_code
-    title: 1 次メッシュコード
-    description: 代表点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+    title:
+      ja: 1 次メッシュコード
+      en: 1st-level mesh code
+    description:
+      ja: 代表点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+      en: JIS X 0410 1st-level mesh (about 80 km square) containing the representative point
     entity: mesh
   - name: mesh_10km_code
-    title: 2 次メッシュコード
-    description: 代表点が入る JIS X 0410 の 2 次メッシュ（約 10km 四方）
+    title:
+      ja: 2 次メッシュコード
+      en: 2nd-level mesh code
+    description:
+      ja: 代表点が入る JIS X 0410 の 2 次メッシュ（約 10km 四方）
+      en: JIS X 0410 2nd-level mesh (about 10 km square) containing the representative point
     entity: mesh
   - name: mesh_1km_code
-    title: 3 次メッシュコード
-    description: 代表点が入る 3 次メッシュ（約 1km 四方）。行はこの順です
+    title:
+      ja: 3 次メッシュコード
+      en: 3rd-level mesh code
+    description:
+      ja: 代表点が入る 3 次メッシュ（約 1km 四方）。行はこの順です
+      en: 3rd-level mesh (about 1 km square) containing the representative point. Rows are in this order
     entity: mesh
   - name: geometry
-    title: ジオメトリ
-    description: 区画の POLYGON / MULTIPOLYGON（一部 LINESTRING）
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 区画の POLYGON / MULTIPOLYGON（一部 LINESTRING）
+      en: POLYGON / MULTIPOLYGON of the block (some LINESTRING)
   - name: release
-    title: リリース
-    description: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+    title:
+      ja: リリース
+      en: Release
+    description:
+      ja: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+      en: Name of the Overture release that was imported (YYYY-MM-DD.N)

@@ -23,23 +23,45 @@ spatial_coverage: [JP]
 primary_key: [node_id]
 columns:
   - name: node_id
-    title: 節点 ID
-    description: 2 次メッシュの順の整数。リリースごとに振り直します
+    title:
+      ja: 節点 ID
+      en: Node ID
+    description:
+      ja: 2 次メッシュの順の整数。リリースごとに振り直します
+      en: Integer in order of the second-level mesh. Reassigned at each release
   - name: gers_id
     title: GERS ID
-    description: Overture の connector の id
+    description:
+      ja: Overture の connector の id
+      en: id of the Overture connector
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: mesh_80km_code
-    title: 1 次メッシュコード
-    description: 節点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+    title:
+      ja: 1 次メッシュコード
+      en: 1st-level mesh code
+    description:
+      ja: 節点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+      en: JIS X 0410 1st-level mesh containing the node (about 80km square)
     entity: mesh
   - name: mesh_10km_code
-    title: 2 次メッシュコード
-    description: 節点が入る 2 次メッシュ（約 10km 四方）。行はこの順です
+    title:
+      ja: 2 次メッシュコード
+      en: 2nd-level mesh code
+    description:
+      ja: 節点が入る 2 次メッシュ（約 10km 四方）。行はこの順です
+      en: 2nd-level mesh containing the node (about 10km square). Rows are in this order
     entity: mesh
   - name: geometry
-    title: ジオメトリ
-    description: 節点の位置を表す POINT
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 節点の位置を表す POINT
+      en: POINT representing the position of the node

@@ -24,40 +24,86 @@ primary_key: [area_id]
 columns:
   - name: area_id
     title: GERS ID
-    description: Overture がポリゴンに振る ID
+    description:
+      ja: Overture がポリゴンに振る ID
+      en: ID Overture assigns to polygons
   - name: division_id
-    title: 区画の GERS ID
-    description: divisions.division の division_id
+    title:
+      ja: 区画の GERS ID
+      en: GERS ID of the block
+    description:
+      ja: divisions.division の division_id
+      en: division_id of divisions.division
   - name: subtype
-    title: 区画の種類
-    description: divisions.division の subtype と同じ
+    title:
+      ja: 区画の種類
+      en: Block type
+    description:
+      ja: divisions.division の subtype と同じ
+      en: Same as subtype of divisions.division
   - name: class
-    title: ポリゴンの分類
-    description: land（陸地）/ maritime（領海を含む）
+    title:
+      ja: ポリゴンの分類
+      en: Polygon classification
+    description:
+      ja: land（陸地）/ maritime（領海を含む）
+      en: land / maritime (including territorial waters)
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁
+      en: 2 digits
     entity: prefecture
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6 桁。division の local_government_code と同じ
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁。division の local_government_code と同じ
+      en: 6 digits. Same as local_government_code of division
     entity: city
   - name: is_municipality
-    title: 市区町村そのものか
-    description: divisions.division の is_municipality と同じ
+    title:
+      ja: 市区町村そのものか
+      en: Whether the row is a municipality itself
+    description:
+      ja: divisions.division の is_municipality と同じ
+      en: Same as is_municipality of divisions.division
   - name: is_land
-    title: 陸地か
-    description: 陸地の部分だけの形なら true
+    title:
+      ja: 陸地か
+      en: Whether land
+    description:
+      ja: 陸地の部分だけの形なら true
+      en: true if the shape is of the land part only
   - name: is_territorial
-    title: 領域か
-    description: 領海を含む形なら true
+    title:
+      ja: 領域か
+      en: Whether it is a domain
+    description:
+      ja: 領海を含む形なら true
+      en: true if the shape includes territorial waters
   - name: geometry
-    title: ジオメトリ
-    description: 区画の POLYGON / MULTIPOLYGON
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 区画の POLYGON / MULTIPOLYGON
+      en: POLYGON / MULTIPOLYGON of the block
   - name: release
-    title: リリース
-    description: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+    title:
+      ja: リリース
+      en: Release
+    description:
+      ja: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+      en: Name of the Overture release that was imported (YYYY-MM-DD.N)
