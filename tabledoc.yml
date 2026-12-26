@@ -96,12 +96,22 @@ spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
   - name: places
-    title: 場所（POI）
+    title:
+      ja: 場所（POI）
+      en: Places (POIs)
   - name: transportation
-    title: 道路網
+    title:
+      ja: 道路網
+      en: Road network
   - name: divisions
-    title: 行政区画
+    title:
+      ja: 行政区画
+      en: Administrative divisions
   - name: buildings
-    title: 建物
+    title:
+      ja: 建物
+      en: Buildings
   - name: base
-    title: 設備・土地利用
+    title:
+      ja: 設備・土地利用
+      en: Infrastructure and land use
