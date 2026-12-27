@@ -3,9 +3,8 @@
    コードの付かない区画を黙って公開しないため。区は市区町村と分けて数える。合わせた件数の
    下限だけでは、区の照合が全部外れても（lg_code が区の行を持たない・区の名前の組み方が変わった）
    市区町村の件数だけで通ってしまう。
-   リリース 2026-10-21.0 で試したときは、照合できなかった市区町村は北方領土の 6 村（照合から外している）と、
-   Overture に区画の無い飛騨市だった。一つの市の区だけが合わない取りこぼし（区の再編で一覧と
-   Overture の片方が古いとき）は、この件数の下限では検出できない。 #}
+   一つの市や区だけが合わない取りこぼしは、この件数の下限では検出できないので、
+   division_missing_municipality で名前を警告に出す。 #}
 
 select
     count(distinct local_government_code) filter (where subtype = 'locality') as matched_municipality,
