@@ -17,7 +17,8 @@ with division as (
 ),
 
 lg_code as (
-    -- 「保土ケ谷区」と「保土ヶ谷区」のような小書きの揺れは stg_lg_code で畳んである。区画の側はここで畳む
+    -- 「保土ケ谷区」と「保土ヶ谷区」のような小書きの揺れは stg_lg_code で畳んである。区画の側はここで畳む。
+    -- 高知県の梼原町は Overture が旧字体の「檮原町」で書くので、一覧の字体に合わせる
     select *
     from {{ ref('stg_lg_code') }}
     -- 北方領土の 6 村は Overture に区画が無く、国後島の泊村は北海道の泊村と名前が重なる
@@ -29,10 +30,10 @@ candidate as (
         division_id,
         prefecture,
         -- 政令市の区は一覧で「札幌市中央区」と市の名前から書くので、郡でない親の名前を前に付ける
-        replace(replace(
+        replace(replace(replace(
             coalesce(list_filter(hierarchy[1:-2], lambda h: h.subtype = 'locality' and not regexp_matches(h.name, {{ gun }}))[-1].name, '')
                 || name,
-            'ヶ', 'ケ'), 'ヵ', 'カ') as city
+            'ヶ', 'ケ'), 'ヵ', 'カ'), '檮', '梼') as city
     from division
     where subtype in ('locality', 'macrohood')
       and not regexp_matches(name, {{ gun }})
