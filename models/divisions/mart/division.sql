@@ -8,7 +8,12 @@
    ときに飛ばす（「上川郡(石狩国)」のように旧国名の付くものがある）。
 
    町丁・字にはそれ自身のコードは無いので、階層をさかのぼって最初にコードが付いた区画の
-   コードを入れる。政令市の区の中の町丁なら区のコードになる。 #}
+   コードを入れる。政令市の区の中の町丁なら区のコードになる。
+
+   Overture に日本語名の区画のポリゴンが無い市区町村（箱根町）がある。geoBoundaries 由来の
+   county は全国の市区町村の範囲を持つが、名前がローマ字なので一覧と照合できない。ポリゴンのある
+   市区町村とほとんど重ならない county が同じ都道府県に 1 つだけ残り、ポリゴンの無い市区町村も 1 つだけの
+   とき、その 2 つを同じ市区町村とする。 #}
 
 {% set gun = "'郡(\\(.*\\))?$'" %}
 
@@ -17,7 +22,8 @@ with division as (
 ),
 
 lg_code as (
-    -- 「保土ケ谷区」と「保土ヶ谷区」のような小書きの揺れは stg_lg_code で畳んである。区画の側はここで畳む
+    -- 「保土ケ谷区」と「保土ヶ谷区」のような小書きの揺れは stg_lg_code で畳んである。区画の側はここで畳む。
+    -- 梼原町と飛騨市は Overture が「檮原町」「飛驒市」と書くので、これも一覧の字体に合わせる
     select *
     from {{ ref('stg_lg_code') }}
     -- 北方領土の 6 村は Overture に区画が無く、国後島の泊村は北海道の泊村と名前が重なる
@@ -29,22 +35,61 @@ candidate as (
         division_id,
         prefecture,
         -- 政令市の区は一覧で「札幌市中央区」と市の名前から書くので、郡でない親の名前を前に付ける
-        replace(replace(
+        translate(
             coalesce(list_filter(hierarchy[1:-2], lambda h: h.subtype = 'locality' and not regexp_matches(h.name, {{ gun }}))[-1].name, '')
                 || name,
-            'ヶ', 'ケ'), 'ヵ', 'カ') as city
+            'ヶヵ檮驒', 'ケカ梼騨') as city
     from division
     where subtype in ('locality', 'macrohood')
       and not regexp_matches(name, {{ gun }})
 ),
 
-municipality as (
+named_municipality as (
     select candidate.division_id, lg_code.local_government_code
     from candidate
     join lg_code using (prefecture, city)
     where lg_code.code_type in ('municipality', 'ward')
     -- 同じ都道府県に同じ名前の市区町村は無いはずだが、あれば付けない
     qualify count(*) over (partition by candidate.division_id) = 1
+),
+
+municipality_land as (
+    select lg_code.prefecture, named_municipality.local_government_code, area.geometry
+    from named_municipality
+    join lg_code using (local_government_code)
+    join {{ ref('stg_division_area') }} as area using (division_id)
+    where area.is_land
+),
+
+municipality_without_land as (
+    select prefecture, local_government_code
+    from lg_code
+    where code_type = 'municipality'
+      and local_government_code not in (select local_government_code from municipality_land)
+    qualify count(*) over (partition by prefecture) = 1
+),
+
+remaining_county as (
+    -- 隣の市区町村とは境界線の描き方の違いで少し重なるので、面積の半分を境にする
+    select division.division_id, municipality_without_land.local_government_code
+    from division
+    join municipality_without_land using (prefecture)
+    join {{ ref('stg_division_area') }} as county
+        on county.division_id = division.division_id and county.is_land
+    left join municipality_land
+        on municipality_land.prefecture = division.prefecture
+        and st_intersects(county.geometry, municipality_land.geometry)
+    where division.subtype = 'county'
+    group by division.division_id, municipality_without_land.local_government_code
+    having coalesce(sum(st_area(st_intersection(county.geometry, municipality_land.geometry))), 0)
+        < 0.5 * any_value(st_area(county.geometry))
+    qualify count(*) over (partition by municipality_without_land.local_government_code) = 1
+),
+
+municipality as (
+    select * from named_municipality
+    union all
+    select * from remaining_county
 ),
 
 representative as (

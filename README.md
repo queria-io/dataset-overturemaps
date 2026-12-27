@@ -121,17 +121,19 @@ where mesh_10km_code = 533946 and walk
 Overture の区画はコードを持たないので、都道府県名と市区町村名を Queria の `lg_code` データセット
 （総務省「全国地方公共団体コード」）と照合して付けています。
 
-- 市区町村そのものの行は `is_municipality` が true。市町村・東京の特別区は `subtype = locality`、政令市の区は
+- 市区町村そのものの行は `is_municipality` が true。市町村・東京の特別区は `subtype = locality`（例外は下の `county`）、政令市の区は
   `macrohood` です。政令市は市の行と区の行の両方にコードが付きます
 - 町丁・字（`neighborhood` / `microhood`）には、階層をさかのぼって最初に見つかった市区町村（政令市なら区）の
   コードが入ります
 - `is_municipality` が true の行は 1 つのコードに 1 行だけです。同じ市区町村が点だけの行とポリゴンを持つ行の 2 行で載っているときは、ポリゴンを持つ方が true です
 - 5 桁のコードと結合するときは、`local_government_code` の先頭 5 桁を使います
 - `division_area` は、陸地だけの形（`is_land`）と領海を含む形（`is_territorial`）が別の行になることがあります。点を当てるときはどちらかに絞ってください
-- `county` は geoBoundaries 由来のローマ字名の区画で、市区町村とほぼ同じ範囲ですがコードは付けていません
-- リリース 2026-10-21.0 で照合できなかったのは、北方領土の 6 村（照合から外している）と、Overture に区画の無い
-  飛騨市です。照合できた市区町村が 1,700、政令市の区が 160 を下回るとビルドが落ちます
-  （`tests/division_lg_code_coverage.sql`）
+- `county` は geoBoundaries 由来のローマ字名の区画で、市区町村とほぼ同じ範囲です。ふつうはコードを付けません。
+  日本語名のポリゴンが無い市区町村だけ、同じ場所の `county` の行にコードを付けて `is_municipality` を true にします。
+  リリース 2026-12-16.0 では箱根町（`name` は「Hakone」）だけです
+- リリース 2026-12-16.0 で照合できなかったのは、照合から外している北方領土の 6 村だけです。
+  照合できた市区町村が 1,700、政令市の区が 160 を下回るとビルドが落ちます（`tests/division_lg_code_coverage.sql`）。
+  コードの付かない市区町村が 1 つでもあれば、ビルドの警告に名前を出します（`tests/division_missing_municipality.sql`）
 - 政令市の区のコードは、`lg_code` データセットの `code_type = 'ward'` の行（総務省の一覧の 2 枚目のシート）から
   取ります
 - 区の再編（浜松市は 2024 年に 7 区から 3 区へ）があると、一覧と Overture の片方だけが新しい間は、合わない区に
