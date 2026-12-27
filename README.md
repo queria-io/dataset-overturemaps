@@ -204,3 +204,7 @@ from overturemaps.base.land_use
 where prefecture_code = '13' and class = 'park'
 group by local_government_code
 ```
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
