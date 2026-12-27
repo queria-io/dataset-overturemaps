@@ -14,21 +14,38 @@ description:
     Source: Overture Maps Foundation, overturemaps.org. The license of each provider and the Foursquare NOTICE are in the dataset description. Processed by Queria.
 image: cover.png
 topics:
-  - POI
-  - 行政区画
-  - 建物
-  - 市区町村
-  - 地方公共団体コード
-  - 道路
-  - 道路網
-  - 到達圏
-  - 施設
-  - 店舗
-  - 飲食店
-  - 地図
-  - GIS
-  - Overture Maps
-  - Foursquare
+  ja:
+    - POI
+    - 行政区画
+    - 建物
+    - 市区町村
+    - 地方公共団体コード
+    - 道路
+    - 道路網
+    - 到達圏
+    - 施設
+    - 店舗
+    - 飲食店
+    - 地図
+    - GIS
+    - Overture Maps
+    - Foursquare
+  en:
+    - POI
+    - administrative divisions
+    - buildings
+    - municipalities
+    - local government codes
+    - roads
+    - road networks
+    - isochrones
+    - facilities
+    - stores
+    - restaurants
+    - maps
+    - GIS
+    - Overture Maps
+    - Foursquare
 language: ja
 licenses:
   - CDLA-Permissive-2.0
