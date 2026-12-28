@@ -13,6 +13,11 @@ overturemaps:
       # ときにしか決められず、SET では変えられない
       config_options:
         custom_user_agent: "{{ env_var('QUERIA_USER_AGENT', '') }}"
+      # ST_Area_Spheroid・ST_Length_Spheroid・ST_Distance_Sphere は座標の順を明示しないと止まる。
+      # モデルは (緯度, 経度) の順に並べて渡しているので、その順で読ませる。
+      # true にすると面積と長さが NaN になり、距離は誤った値になる
+      settings:
+        geometry_always_xy: false
       extensions:
         - httpfs
         - ducklake
