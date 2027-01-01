@@ -1,0 +1,187 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: buildings.building
+title:
+  ja: 日本の建物
+  en: Buildings in Japan
+description:
+  ja: 'Overture Maps buildings テーマの日本の建物です。1 行が 1 棟で、外形・高さ・階数・用途と、市区町村コード・メッシュコードを持ちます。
+
+
+    - 高さや階数を持つのは OpenStreetMap 由来の一部（約 420 万棟）だけです
+
+    - 市区町村コードとメッシュコードは外形の重心から付けています'
+  en: 'Buildings in Japan from the Overture Maps buildings theme. Each row is one
+    building, with its footprint, height, number of floors, use, municipality code,
+    and mesh code.
+
+
+    - Only a part of the buildings from OpenStreetMap (about 4.2 million) have a height
+    or number of floors
+
+    - Municipality codes and mesh codes are assigned from the centroid of the footprint'
+topics:
+- 建物
+- 建物 ID
+- 高さ
+- 階数
+- 地方公共団体コード
+- メッシュ
+- GERS
+- GIS
+sources:
+- buildings
+spatial_coverage:
+- JP
+primary_key:
+- building_id
+columns:
+- name: building_id
+  title: GERS ID
+  description:
+    ja: Overture の GERS ID。リリースをまたいで同じ建物に同じ ID
+    en: Overture GERS ID. Same ID for the same building across releases
+- name: subtype
+  title:
+    ja: 用途の大分類
+    en: Use major category
+  description:
+    ja: residential・commercial など。多くの行で NULL
+    en: residential, commercial, etc. NULL in many rows
+  dimension: categorical
+- name: class
+  title:
+    ja: 用途
+    en: Use
+  description:
+    ja: house・apartments・school など。多くの行で NULL
+    en: house, apartments, school, etc. NULL in many rows
+  dimension: categorical
+- name: name
+  title:
+    ja: 名称
+    en: Name
+  description:
+    ja: 主たる名称。名前の付いた建物だけ
+    en: Primary name. Only buildings with names
+- name: height
+  title:
+    ja: 高さ（m）
+    en: Height (m)
+  description:
+    ja: 地面から建物の最も高い所まで。多くの行で NULL
+    en: From the ground to the highest point of the building. NULL in many rows
+- name: num_floors
+  title:
+    ja: 地上階数
+    en: Number of floors above ground
+- name: num_floors_underground
+  title:
+    ja: 地下階数
+    en: Number of basement floors
+- name: min_height
+  title:
+    ja: 下端の高さ（m）
+    en: Lower-end height (m)
+  description:
+    ja: 建物の下端が地面より上にあるとき（張り出し部など）の高さ
+    en: Height of the bottom of the building when it is above the ground (overhangs,
+      etc.)
+- name: is_underground
+  title:
+    ja: 地下の建物か
+    en: Whether it is an underground building
+- name: has_parts
+  title:
+    ja: 部分を持つか
+    en: Whether it has parts
+  description:
+    ja: true なら buildings.building_part にこの建物の部分がある
+    en: If true, buildings.building_part has parts of this building
+- name: roof_shape
+  title:
+    ja: 屋根の形
+    en: Roof shape
+  description:
+    ja: flat / gabled / hipped など
+    en: flat / gabled / hipped, etc.
+- name: source_dataset
+  title:
+    ja: 提供元
+    en: Provider
+  description: OpenStreetMap・Microsoft ML Buildings・Zenodo
+- name: area_m2
+  title:
+    ja: 建築面積（m²）
+    en: Building area (m²)
+  description:
+    ja: 外形の面積を楕円体の上で測ったもの
+    en: Area of the outline measured on the ellipsoid
+- name: prefecture_code
+  title:
+    ja: 都道府県コード
+    en: Prefecture code
+  description:
+    ja: 2桁。重心が入る市区町村の都道府県
+    en: 2 digits. Prefecture of the municipality containing the centroid
+  entity: jp.prefecture
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  description:
+    ja: 6 桁。重心が入る市区町村（政令市は区）
+    en: 6 digits. Municipality containing the centroid (ward for designated cities)
+  entity: jp.city
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+  description:
+    ja: 外形の重心
+    en: Centroid of the outline
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+  description:
+    ja: 外形の重心
+    en: Centroid of the outline
+- name: mesh_80km_code
+  title:
+    ja: 1 次メッシュコード
+    en: 1st-level mesh code
+  description:
+    ja: 重心が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+    en: JIS X 0410 1st-level mesh containing the centroid (about 80km square)
+  entity: jp.mesh
+- name: mesh_10km_code
+  title:
+    ja: 2 次メッシュコード
+    en: 2nd-level mesh code
+  description:
+    ja: 重心が入る JIS X 0410 の 2 次メッシュ（約 10km 四方）
+    en: JIS X 0410 2nd-level mesh containing the centroid (about 10km square)
+  entity: jp.mesh
+- name: mesh_1km_code
+  title:
+    ja: 3 次メッシュコード
+    en: 3rd-level mesh code
+  description:
+    ja: 重心が入る 3 次メッシュ（約 1km 四方）。行はこの順です
+    en: 3rd-level mesh containing the centroid (about 1km square). Rows are in this
+      order
+  entity: jp.mesh
+- name: geometry
+  title:
+    ja: ジオメトリ
+    en: Geometry
+  description:
+    ja: 建物の外形の POLYGON / MULTIPOLYGON
+    en: POLYGON / MULTIPOLYGON of the building outline
+- name: release
+  title:
+    ja: リリース
+    en: Release
+  description:
+    ja: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+    en: Name of the Overture release that was imported (YYYY-MM-DD.N)

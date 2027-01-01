@@ -1,0 +1,74 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: transportation.road_nodes
+title:
+  ja: 道路網の節点
+  en: Road network nodes
+description:
+  ja: '日本の道路網の節点（交差点と道の端）です。transportation.road_edges の from_node / to_node がこの node_id
+    を指します。
+
+
+    - node_id はリリースごとに振り直します。リリースをまたいで同じ点を追うときは gers_id を使ってください'
+  en: 'The nodes of Japan''s road network (intersections and road ends). from_node
+    and to_node of transportation.road_edges refer to this node_id.
+
+
+    - node_id is reassigned in each release. To follow the same point across releases,
+    use gers_id'
+topics:
+- 道路
+- 交差点
+- 道路網
+- 経路
+- 到達圏
+- GIS
+sources:
+- transportation
+spatial_coverage:
+- JP
+primary_key:
+- node_id
+columns:
+- name: node_id
+  title:
+    ja: 節点 ID
+    en: Node ID
+  description:
+    ja: 2 次メッシュの順の整数。リリースごとに振り直します
+    en: Integer in order of the second-level mesh. Reassigned at each release
+- name: gers_id
+  title: GERS ID
+  description:
+    ja: Overture の connector の id
+    en: id of the Overture connector
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+- name: mesh_80km_code
+  title:
+    ja: 1 次メッシュコード
+    en: 1st-level mesh code
+  description:
+    ja: 節点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+    en: JIS X 0410 1st-level mesh containing the node (about 80km square)
+  entity: jp.mesh
+- name: mesh_10km_code
+  title:
+    ja: 2 次メッシュコード
+    en: 2nd-level mesh code
+  description:
+    ja: 節点が入る 2 次メッシュ（約 10km 四方）。行はこの順です
+    en: 2nd-level mesh containing the node (about 10km square). Rows are in this order
+  entity: jp.mesh
+- name: geometry
+  title:
+    ja: ジオメトリ
+    en: Geometry
+  description:
+    ja: 節点の位置を表す POINT
+    en: POINT representing the position of the node

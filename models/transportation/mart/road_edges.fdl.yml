@@ -1,0 +1,185 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: transportation.road_edges
+title:
+  ja: 道路網の辺
+  en: Road network edges
+description:
+  ja: '日本の道路網を経路計算に使える形にしたものです。道路を交差点ごとに区切った 1 本が 1 行で、徒歩・自転車・車で通れるかと車の一方通行を持ちます。
+
+
+    - from_node と to_node が transportation.road_nodes を指します
+
+    - mesh_10km_code で絞ると周りの道だけを読めます
+
+    - 時間帯や車種の条件付きの規制は反映していません'
+  en: 'Japan''s road network in a form that can be used for routing. Each row is one
+    road segment split at intersections, with whether it can be traveled on foot,
+    by bicycle, and by car, and one-way restrictions for cars.
+
+
+    - from_node and to_node refer to transportation.road_nodes
+
+    - Filtering by mesh_10km_code reads only the surrounding roads
+
+    - Restrictions that depend on time of day or vehicle type are not reflected'
+topics:
+- 道路
+- 道路網
+- 経路
+- 到達圏
+- 商圏
+- 一方通行
+- GIS
+sources:
+- transportation
+spatial_coverage:
+- JP
+primary_key:
+- edge_id
+columns:
+- name: edge_id
+  title:
+    ja: 辺 ID
+    en: Edge ID
+  description:
+    ja: 2 次メッシュの順に振った整数。リリースごとに振り直す
+    en: Integer assigned in order of the second-level mesh. Reassigned at each release
+- name: from_node
+  title:
+    ja: 始点の節点 ID
+    en: Start node ID
+  description:
+    ja: road_nodes の node_id。線の向きの始点側
+    en: node_id in road_nodes. The start-point side in the line direction
+- name: to_node
+  title:
+    ja: 終点の節点 ID
+    en: End node ID
+  description:
+    ja: road_nodes の node_id。元の区間の線の向きの終点側
+    en: node_id in road_nodes. The end-point side in the direction of the original
+      segment's line
+- name: length_m
+  title:
+    ja: 長さ（m）
+    en: Length (m)
+  description:
+    ja: 楕円体の上で測った線の長さ
+    en: Length of the line measured on the ellipsoid
+- name: class
+  title:
+    ja: 道路の種類
+    en: Road type
+  description:
+    ja: motorway・primary・residential・footway など
+    en: motorway, primary, residential, footway, etc.
+  dimension: categorical
+- name: subclass
+  title:
+    ja: 道路の細分類
+    en: Road subcategory
+  description:
+    ja: sidewalk・crosswalk・link など
+    en: sidewalk, crosswalk, link, etc.
+  dimension: categorical
+- name: walk
+  title:
+    ja: 徒歩で通れる
+    en: Passable on foot
+  description:
+    ja: 徒歩で通れるなら true
+    en: true if passable on foot
+- name: bike
+  title:
+    ja: 自転車で通れる
+    en: Passable by bicycle
+  description:
+    ja: 自転車で通れるなら true
+    en: true if passable by bicycle
+- name: car_forward
+  title:
+    ja: 車で from_node から to_node へ通れる
+    en: Passable by car from from_node to to_node
+  description:
+    ja: 車で通れる道で、この向きの通行が禁止されていなければ true
+    en: true if the road is passable by car and travel in this direction is not prohibited
+- name: car_backward
+  title:
+    ja: 車で to_node から from_node へ通れる
+    en: Passable by car from to_node to from_node
+  description:
+    ja: 車で逆向きに通れるなら true
+    en: true if passable by car in the reverse direction
+- name: speed_limit_kmh
+  title:
+    ja: 規制速度（km/h）
+    en: Regulatory speed (km/h)
+  description:
+    ja: 区間全体に適用される最高速度。生活道路ではほとんど NULL
+    en: Maximum speed applying to the whole section. Mostly NULL on residential roads
+- name: is_bridge
+  title:
+    ja: 橋
+    en: Bridge
+- name: is_tunnel
+  title:
+    ja: トンネル
+    en: Tunnel
+- name: is_link
+  title:
+    ja: ランプ・連絡路
+    en: Ramps and connecting roads
+- name: mesh_80km_code
+  title:
+    ja: 1 次メッシュコード
+    en: 1st-level mesh code
+  description:
+    ja: 線の中点が入る JIS X 0410 の 1 次メッシュ（約 80km 四方）
+    en: JIS X 0410 1st-level mesh containing the midpoint of the line (about 80km
+      square)
+  entity: jp.mesh
+- name: mesh_10km_code
+  title:
+    ja: 2 次メッシュコード
+    en: 2nd-level mesh code
+  description:
+    ja: 線の中点が入る 2 次メッシュ（約 10km 四方）
+    en: 2nd-level mesh containing the midpoint of the line (about 10km square)
+  entity: jp.mesh
+- name: gers_id
+  title:
+    ja: 元の区間の GERS ID
+    en: GERS ID of the source segment
+  description:
+    ja: 区切る前の区間の ID（Overture の segment の id）
+    en: ID of the section before splitting (id of the Overture segment)
+- name: from_at
+  title:
+    ja: 元の区間上の始点の位置
+    en: Start position on the source segment
+  description:
+    ja: 元の区間の長さを 1 としたときの始点の位置（0〜1）
+    en: Position of the start point when the length of the original section is 1 (0
+      to 1)
+- name: to_at
+  title:
+    ja: 元の区間上の終点の位置
+    en: End position on the source segment
+  description:
+    ja: 元の区間の長さを 1 としたときの終点の位置（0〜1）
+    en: Position of the end point when the length of the original section is 1 (0
+      to 1)
+- name: geometry
+  title:
+    ja: ジオメトリ
+    en: Geometry
+  description:
+    ja: 辺の形を表す LINESTRING
+    en: LINESTRING representing the shape of the edge
+- name: release
+  title:
+    ja: リリース
+    en: Release
+  description:
+    ja: 取り込んだ Overture のリリース名（YYYY-MM-DD.N）
+    en: Name of the Overture release that was imported (YYYY-MM-DD.N)
