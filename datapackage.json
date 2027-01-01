@@ -1,0 +1,166 @@
+{
+  "name": "overturemaps",
+  "title": {
+    "ja": "Overture Maps",
+    "en": "Overture Maps"
+  },
+  "description": {
+    "ja": "Overture Maps Foundation が公開する世界の POI と、日本の POI・道路網・行政区画・建物・設備・土地利用です。毎月、Overture の最新リリースから取得し直します。日本向けのテーブルには市区町村コードとメッシュコードを付けています。\n\n出典：Overture Maps Foundation, overturemaps.org。提供元ごとのライセンスと Foursquare の NOTICE はデータセットの説明にあります。Queria が加工したものです。",
+    "en": "Points of interest (POIs) worldwide, and POIs, road networks, administrative divisions, buildings, infrastructure and land use in Japan, published by the Overture Maps Foundation. Every month, they are retrieved again from the latest Overture release. The tables for Japan have municipality codes and mesh codes.\n\nSource: Overture Maps Foundation, overturemaps.org. The license of each provider and the Foursquare NOTICE are in the dataset description. Processed by Queria."
+  },
+  "image": "cover.png",
+  "topics": {
+    "ja": [
+      "POI",
+      "行政区画",
+      "建物",
+      "市区町村",
+      "地方公共団体コード",
+      "道路",
+      "道路網",
+      "到達圏",
+      "施設",
+      "店舗",
+      "飲食店",
+      "地図",
+      "GIS",
+      "Overture Maps",
+      "Foursquare"
+    ],
+    "en": [
+      "POI",
+      "administrative divisions",
+      "buildings",
+      "municipalities",
+      "local government codes",
+      "roads",
+      "road networks",
+      "isochrones",
+      "facilities",
+      "stores",
+      "restaurants",
+      "maps",
+      "GIS",
+      "Overture Maps",
+      "Foursquare"
+    ]
+  },
+  "language": "ja",
+  "licenses": [
+    "CDLA-Permissive-2.0",
+    "Apache-2.0",
+    "CC0-1.0",
+    "CC-BY-4.0",
+    "JP-GOV-STD-2.0",
+    "ODbL-1.0"
+  ],
+  "sources": [
+    {
+      "id": "places",
+      "title": "Overture Maps places",
+      "url": "https://docs.overturemaps.org/guides/places/"
+    },
+    {
+      "id": "transportation",
+      "title": "Overture Maps transportation",
+      "url": "https://docs.overturemaps.org/guides/transportation/"
+    },
+    {
+      "id": "divisions",
+      "title": "Overture Maps divisions",
+      "url": "https://docs.overturemaps.org/guides/divisions/"
+    },
+    {
+      "id": "buildings",
+      "title": "Overture Maps buildings",
+      "url": "https://docs.overturemaps.org/guides/buildings/"
+    },
+    {
+      "id": "base",
+      "title": "Overture Maps base",
+      "url": "https://docs.overturemaps.org/guides/base/"
+    },
+    {
+      "id": "code",
+      "title": "総務省 全国地方公共団体コード",
+      "url": "https://www.soumu.go.jp/denshijiti/code.html"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "overturemaps",
+      "title": "Overture Maps Foundation",
+      "url": "https://overturemaps.org/",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "os-places",
+      "title": "Foursquare Labs, Inc.",
+      "url": "https://opensource.foursquare.com/os-places/",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "copyright",
+      "title": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "globalmlbuildingfootprints",
+      "title": "Microsoft",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "zenodo",
+      "title": "Shi et al.（Zenodo）",
+      "url": "https://doi.org/10.5281/zenodo.8174931",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "geoboundaries",
+      "title": "geoBoundaries",
+      "url": "https://www.geoboundaries.org/",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "communitymaps",
+      "title": "Esri Community Maps contributors",
+      "url": "https://communitymaps.arcgis.com/",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "code",
+      "title": "総務省",
+      "url": "https://www.soumu.go.jp/denshijiti/code.html",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "spatial_coverage": [
+    "JP"
+  ],
+  "update_frequency": "monthly",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2d319-2175-7347-a6f9-6f1958b1a08a",
+  "repository": "https://github.com/queria-io/dataset-overturemaps",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

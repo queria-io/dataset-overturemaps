@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: places.categories
 title:
   ja: Overture Maps の施設の分類と産業分類の対応表
   en: Mapping from Overture Maps place categories to industry classification
