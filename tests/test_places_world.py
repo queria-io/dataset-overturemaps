@@ -11,6 +11,7 @@ class TestWorldPlaces(unittest.TestCase):
     def test_staged_files_keep_source_urls_and_country(self):
         with TemporaryDirectory() as directory, duckdb.connect() as con:
             root = Path(directory)
+            con.execute("INSTALL spatial")
             con.execute("LOAD spatial")
             files = []
             for country, place_id in (("JP", "tokyo"), ("TW", "taipei"), (None, "unknown")):
